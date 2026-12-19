@@ -183,6 +183,11 @@
   <div class="metric"><div class="metric-top">Catatan hari ini <span class="metric-icon">▤</span></div><div class="metric-value" id="incidentCount">0</div><div class="metric-note">Catatan lokal pada perangkat ini</div></div>
  </div>
  <div class="section-head"><div><h3>Live virtual feed</h3><p>Video kantor bergerak dari koleksi klip per kamera. Klip yang sudah diputar tidak dipilih ulang selama 60 menit.</p></div><span class="tiny-label">VIDEO POOL · RANDOM 60 MIN</span></div>
+ <div class="panel" style="margin-bottom:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+  <div><strong>Impor video kantor otomatis</strong><p class="notice" style="margin:4px 0 0">Ambil klip gratis dari Coverr dan simpan ke koleksi CCTV virtual Supabase.</p></div>
+  <button class="primary" id="importCoverrBtn">＋ Impor video otomatis</button>
+  <span class="notice" id="coverrImportStatus" aria-live="polite">Siap mengimpor · khusus OWNER</span>
+ </div>
  <div class="monitor-layout">
   <div class="panel">
    <div class="virtual-feed scene-a" id="virtualFeed">
@@ -195,7 +200,8 @@
    </div>
    <div class="feed-controls"><button class="secondary" id="feedPrev">← Sebelumnya</button><strong id="feedName">CAM-01 · Ruang Kerja Utama</strong><button class="secondary" id="feedNext">Berikutnya →</button></div>
    <div class="feed-actions"><button class="secondary" id="recordIncident">＋ Catat kejadian</button><button class="secondary" id="fullscreenFeed">⛶ Layar penuh</button></div>
-   <p class="notice">Label “AI VISUAL SIMULATION” selalu ditampilkan agar simulasi tidak disalahartikan sebagai pengawasan nyata.</p>
+   <p class="notice">Label “AI VISUAL SIMULATION” selalu ditampilkan agar simulasi tidak disalahartikan sebagai pengawasan nyata. Video berasal dari stok Coverr, bukan siaran CCTV langsung.</p>
+ <p class="notice" style="text-align:right">Video by <a href="https://coverr.co/?utm_source=lb_intelligence&utm_medium=referral&utm_campaign=api" target="_blank" rel="noopener noreferrer">Coverr</a></p>
   </div>
   <div class="panel"><div class="section-head" style="margin:0 0 12px"><div><h3>Daftar kamera virtual</h3><p>Empat area kantor</p></div><span class="tiny-label">4 VIEW</span></div><div id="virtualCameraList" class="virtual-camera-list"></div></div>
  </div>
@@ -494,6 +500,37 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   try{await videoEl.play();markPlayed(code,next.id);hideVideoMessage();}
   catch(e){setVideoMessage('VIDEO SIAP, TEKAN MUAT ULANG HALAMAN JIKA AUTOPLAY DIBLOKIR.');console.warn('Autoplay CCTV:',e)}
  }
+ async function importCoverrVideos(){
+  const btn=$('#importCoverrBtn'),status=$('#coverrImportStatus'),client=window.lbSupabaseClient;
+  if(!client){if(status)status.textContent='Koneksi Supabase belum siap. Muat ulang halaman.';return}
+  if(btn){btn.disabled=true;btn.textContent='Mengimpor video...'}
+  if(status)status.textContent='Menghubungi Coverr dan mengunduh klip. Mohon tunggu...';
+  try{
+   const {data,error}=await client.functions.invoke('import-coverr-cctv',{body:{}});
+   if(error)throw error;
+   if(!data)throw new Error('Server tidak mengembalikan hasil.');
+   const results=Array.isArray(data.results)?data.results:[];
+   const imported=results.filter(x=>x.status==='imported');
+   const failed=results.filter(x=>['search_failed','upload_failed','database_failed','error'].includes(x.status));
+   await loadClipPool();
+   if(imported.length){
+    if(status)status.textContent=`Berhasil menyimpan ${imported.length} video baru: ${imported.map(x=>x.camera).join(', ')}.`;
+    window.toast?.(`${imported.length} video Coverr berhasil diimpor.`);
+   }else if(failed.length){
+    if(status)status.textContent='Impor belum berhasil: '+failed.map(x=>x.camera+': '+(x.detail||x.status)).join(' · ');
+   }else{
+    if(status)status.textContent='Tidak ada video baru ditemukan. Coba lagi nanti atau periksa koleksi Coverr.';
+   }
+   console.info('Hasil impor Coverr:',data);
+  }catch(e){
+   const msg=e?.message||String(e);
+   if(status)status.textContent='Impor gagal: '+msg;
+   console.error('Coverr import:',e);
+  }finally{
+   if(btn){btn.disabled=false;btn.textContent='＋ Impor video otomatis'}
+  }
+ }
+ $('#importCoverrBtn')?.addEventListener('click',importCoverrVideos);
  function renderCam(){
   const c=cams[camIndex],feed=$('#virtualFeed');if(!feed)return;
   feed.className='virtual-feed '+c.scene;
@@ -574,5 +611,5 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
  document.querySelectorAll('[data-goto="tasks"],[data-goto="finance"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderTasks();renderFinance()},0)));
 })();
 </script>
-<div style="display:none" data-build="LB-INTELLIGENCE-v0.5"></div>
+<div style="display:none" data-build="LB-INTELLIGENCE-v0.7-COVERR-AUTO"></div>
 </body></html>
