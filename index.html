@@ -19,6 +19,43 @@
 .login-link{display:block;width:100%;margin:12px 0 0!important;padding:7px;border:0;background:transparent;color:var(--gold2);font-size:11px;text-decoration:underline}
 #resetPanel{display:none}#resetPanel input{margin-top:7px}
 #logoutBtn{margin-top:10px;width:100%;font-size:11px}
+
+.monitor-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:14px}
+.virtual-feed{height:360px;position:relative;overflow:hidden;border:1px solid #45624a;border-radius:13px;background:linear-gradient(160deg,#47624c 0%,#263f30 42%,#101d16 100%);isolation:isolate}
+.virtual-feed:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:36px 36px;opacity:.5}
+.virtual-feed.scene-b{background:linear-gradient(150deg,#6b5a3b,#384432 45%,#111c16)}
+.virtual-feed.scene-c{background:linear-gradient(150deg,#344b5b,#253b39 48%,#101b18)}
+.virtual-feed.scene-d{background:linear-gradient(150deg,#5a493f,#394538 50%,#101b16)}
+.feed-grid{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#d9e8d622 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#d9e8d622 50%,transparent 50.3%);z-index:1}
+.feed-scan{position:absolute;left:0;right:0;height:2px;top:15%;background:#b8e8c3aa;box-shadow:0 0 15px #b8e8c3;animation:scanline 5s linear infinite;z-index:2}
+@keyframes scanline{to{top:100%}}
+.feed-top,.feed-bottom{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;color:#e5f0e5;font:10px ui-monospace,monospace;text-shadow:0 1px 4px #000}
+.feed-top{top:12px}.feed-bottom{bottom:12px}
+.rec-dot{display:inline-block;width:7px;height:7px;background:#e98275;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #e98275}
+.feed-room{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:clamp(14px,2vw,22px);font-weight:800;letter-spacing:3px;color:#ffffffb8;text-shadow:0 2px 8px #000;z-index:3;text-align:center;width:90%}
+.feed-object{position:absolute;z-index:2}
+.obj-desk{width:58%;height:15%;left:21%;bottom:22%;background:linear-gradient(#9b865b,#51452e);border-radius:4px;box-shadow:0 12px 0 #17231b}
+.obj-window{width:35%;height:34%;left:8%;top:24%;border:7px solid #718875;background:linear-gradient(135deg,#9ab6a0,#446d58);box-shadow:inset 0 0 20px #d5f0d544}
+.obj-plant{left:7%;bottom:12%;font-size:54px;color:#b1c59a;text-shadow:0 2px 8px #000}
+.feed-controls,.feed-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;flex-wrap:wrap}
+.feed-controls strong{font-size:11px;text-align:center;flex:1}
+.virtual-camera-list{display:grid;gap:9px}
+.virtual-cam{width:100%;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#10231a;color:var(--text);text-align:left}
+.virtual-cam.active{border-color:var(--gold);background:#253325}
+.virtual-cam .cam-thumb{font-size:17px}.virtual-cam strong{display:block;font-size:11px}.virtual-cam small{font-size:10px;color:var(--muted)}
+.task-toolbar{display:flex;gap:9px;margin-bottom:12px}
+.task-toolbar input,.task-toolbar select{background:#091710;color:var(--text);border:1px solid #355441;border-radius:9px;padding:10px;min-width:0}
+.task-toolbar input{flex:1}
+.task-item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #243d2e}
+.task-item:last-child{border-bottom:0}.task-item-main{flex:1;min-width:0}.task-item strong{font-size:12px}.task-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.task-item.done strong{text-decoration:line-through;color:#91a99a}
+.task-item button,.transaction-item button{background:transparent;border:1px solid var(--line);color:#c8d7ca;border-radius:8px;padding:6px 8px;font-size:10px}
+.priority{font-size:9px;border:1px solid #665637;color:var(--gold2);padding:4px 7px;border-radius:20px}
+.transaction-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #243d2e;font-size:11px}
+.transaction-item:last-child{border:0}.transaction-item small{display:block;color:var(--muted);margin-top:4px}
+.money-in{color:#9fdfb5}.money-out{color:#edaaa0}
+@media(max-width:900px){.monitor-layout{grid-template-columns:1fr}}
+@media(max-width:520px){.virtual-feed{height:270px}.task-toolbar{flex-direction:column}.feed-controls strong{order:-1;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -46,6 +83,8 @@
  <div><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="Navigasi utama">
  <button class="active" data-page="overview"><span class="ico">◈</span>Command Center</button>
  <button data-page="office"><span class="ico">▦</span>CCTV Virtual Office</button>
+  <button data-page="tasks"><span class="ico">☑</span>Tugas & Operasional</button>
+  <button data-page="finance"><span class="ico">◇</span>Keuangan</button>
  <button data-page="assistant"><span class="ico">✧</span>Assistant AI Owner</button>
  <button data-page="team"><span class="ico">♙</span>Tim Virtual</button>
  <button data-page="shorts"><span class="ico">▶</span>AI Shorts Studio</button>
@@ -56,32 +95,79 @@
 <main class="main">
 <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button><div><div class="eyebrow">OWNER COMMAND CENTER</div><h2 id="pageTitle">Selamat datang, OWNER</h2></div></div><div class="top-actions"><div class="date-chip" id="today">Waktu lokal</div><div class="owner-chip">♛ &nbsp; POWER LUMBANBATU</div></div></header>
 <section class="page active" id="page-overview">
- <div class="welcome"><div><span class="pill"><span class="owner-dot"></span> FONDASI MVP · VERSI 0.1</span><h3>Bisnis lebih terarah. Tim dalam kendali.</h3><p>Selamat datang di pusat kendali LB Intelligence. Pantau rencana, susun prioritas, dan bangun sistem bisnis AI secara bertahap dari satu tempat.</p></div><button class="primary" data-goto="assistant">✧ &nbsp; Buka Assistant AI Owner</button></div>
- <div class="metrics"><div class="metric"><div class="metric-top">Divisi virtual <span class="metric-icon">♙</span></div><div class="metric-value">10</div><div class="metric-note">9 fungsi + Assistant AI Owner</div></div><div class="metric"><div class="metric-top">Proyek konten <span class="metric-icon">▷</span></div><div class="metric-value" id="ideaCount">2</div><div class="metric-note">Ide contoh tersimpan di browser ini</div></div><div class="metric"><div class="metric-top">Tugas berjalan <span class="metric-icon">◷</span></div><div class="metric-value">0</div><div class="metric-note">Belum ada tugas otomatis terhubung</div></div><div class="metric"><div class="metric-top">Pendapatan tercatat <span class="metric-icon">◇</span></div><div class="metric-value">Rp0</div><div class="metric-note">Belum ada transaksi yang dicatat</div></div></div>
+ <div class="welcome"><div><span class="pill"><span class="owner-dot"></span> LB COMMAND SUITE · VERSI 0.2</span><h3>Bisnis lebih terarah. Tim dalam kendali.</h3><p>Selamat datang di pusat kendali LB Intelligence. Pantau rencana, susun prioritas, dan bangun sistem bisnis AI secara bertahap dari satu tempat.</p></div><button class="primary" data-goto="assistant">✧ &nbsp; Buka Assistant AI Owner</button></div>
+ <div class="metrics"><div class="metric"><div class="metric-top">Divisi virtual <span class="metric-icon">♙</span></div><div class="metric-value">10</div><div class="metric-note">9 fungsi + Assistant AI Owner</div></div><div class="metric"><div class="metric-top">Proyek konten <span class="metric-icon">▷</span></div><div class="metric-value" id="ideaCount">2</div><div class="metric-note">Ide disimpan lokal pada perangkat ini</div></div><div class="metric"><div class="metric-top">Tugas berjalan <span class="metric-icon">◷</span></div><div class="metric-value" id="overviewTaskCount">0</div><div class="metric-note">Tugas belum selesai</div></div><div class="metric"><div class="metric-top">Pendapatan tercatat <span class="metric-icon">◇</span></div><div class="metric-value" id="overviewNet">Rp0</div><div class="metric-note">Saldo bersih catatan lokal</div></div></div>
  <div class="section-head"><div><h3>Virtual Office Monitoring</h3><p>Pratinjau desain kantor dan panel pemantauan.</p></div><span class="tiny-label">DEMO VISUAL</span></div>
  <div class="dashboard-grid"><div class="panel"><div class="office-scene"><div class="ceiling-light"></div><div class="office-window"></div><div class="plant">♧</div><div class="desk"></div><div class="monitor"></div><div class="chair"></div><div class="cam-tag">● <span>PREVIEW</span> &nbsp; CAM-01</div><div class="scene-caption">LB VIRTUAL OFFICE · RUANG KERJA UTAMA</div></div><div class="office-foot"><span>Ruang kerja utama · konsep visual</span><span>Belum terhubung ke kamera nyata</span></div></div>
  <div class="panel"><div class="section-head" style="margin:0"><div><h3>Panel Kamera</h3><p>Status tampilan demo</p></div><span class="tiny-label">3 VIEW</span></div><div class="cam-list"><div class="cam-row"><div class="cam-thumb">▦</div><div class="cam-info"><strong>CAM-01 · Ruang Utama</strong><small>Pratinjau ilustrasi kantor</small></div><span class="status">DEMO</span></div><div class="cam-row"><div class="cam-thumb">▤</div><div class="cam-info"><strong>CAM-02 · Ruang Produksi</strong><small>Belum ada feed kamera</small></div><span class="status">OFFLINE</span></div><div class="cam-row"><div class="cam-thumb">▣</div><div class="cam-info"><strong>CAM-03 · Ruang Strategi</strong><small>Belum ada feed kamera</small></div><span class="status">OFFLINE</span></div></div></div></div>
  <div class="section-head"><div><h3>Prioritas bisnis</h3><p>Mulai dari proses yang mudah diuji dan berbiaya rendah.</p></div></div><div class="shorts-grid"><div class="short-card"><div class="short-top"><h4>01 · Produksi AI Shorts</h4><span class="status ok">PRIORITAS</span></div><p>Susun ide, naskah, prompt visual, lalu produksi dan periksa hasil sebelum dipublikasikan.</p><button class="secondary" data-goto="shorts">Buka Shorts Studio →</button></div><div class="short-card"><div class="short-top"><h4>02 · Otomatisasi bisnis</h4><span class="status">BERTAHAP</span></div><p>Catat tugas dan hasil terlebih dahulu, kemudian hubungkan integrasi AI dan otomatisasi sesuai kebutuhan.</p><button class="secondary" data-goto="team">Lihat struktur tim →</button></div></div>
 </section>
-<section class="page" id="page-office"><div class="welcome"><div><span class="pill">VIRTUAL OFFICE</span><h3>Ruang kendali operasional</h3><p>Gambaran visual kantor virtual. Kamera nyata, streaming, dan aktivitas agen belum terhubung.</p></div></div><div class="dashboard-grid"><div class="panel"><div class="office-scene" style="height:360px"><div class="ceiling-light"></div><div class="office-window"></div><div class="plant">♧</div><div class="desk"></div><div class="monitor"></div><div class="chair"></div><div class="cam-tag">● <span>VISUAL DEMO</span></div><div class="scene-caption">RUANG KERJA · KONSEP DESAIN</div></div><p class="notice">Ini adalah ilustrasi antarmuka, bukan rekaman CCTV atau video agen AI sungguhan.</p></div><div class="panel"><h3 style="margin-top:0">Status ruang</h3><div class="report-row"><span>Ruang utama</span><strong>Pratinjau</strong></div><div class="report-row"><span>Ruang produksi</span><strong>Belum dibuat</strong></div><div class="report-row"><span>Feed kamera nyata</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Riwayat aktivitas</span><strong>Belum tersedia</strong></div></div></div></section>
-<section class="page" id="page-assistant"><div class="section-head"><div><h3>Assistant AI Owner</h3><p>Ruang instruksi dan perencanaan pribadi pemilik.</p></div><span class="tiny-label">MODE LOKAL</span></div><div class="panel assistant-box"><div class="assistant-intro"><div class="ai-symbol">✧</div><div><strong>Assistant AI Owner</strong><small>Asisten strategis · AI belum terhubung</small></div></div><div class="chat-log" id="chatLog"><div class="bubble">Halo, OWNER. Saya siap membantu menyusun prioritas LB Intelligence. Saat ini saya berjalan dalam mode demo lokal, jadi jawaban belum dihasilkan oleh model AI eksternal. Coba tulis rencana atau pertanyaan untuk melihat alur antarmukanya.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Tulis instruksi atau ide bisnis..." autocomplete="off" required><button type="submit">Kirim</button></form><div class="notice">Pesan tidak dikirim ke server dan tidak memanggil AI sungguhan pada versi ini. Jangan masukkan informasi rahasia.</div></div></section>
+<section class="page" id="page-office">
+ <div class="welcome"><div><span class="pill">VIRTUAL OFFICE · SIMULASI</span><h3>Ruang kendali operasional</h3><p>Empat tampilan ruang virtual dengan indikator status, jam pemantauan, dan catatan kejadian. Semua feed adalah simulasi visual, bukan kamera atau rekaman nyata.</p></div><span class="tiny-label" id="officeClock">--:--:--</span></div>
+ <div class="metrics">
+  <div class="metric"><div class="metric-top">Kamera virtual <span class="metric-icon">▦</span></div><div class="metric-value">04</div><div class="metric-note">Tampilan simulasi</div></div>
+  <div class="metric"><div class="metric-top">Status sistem <span class="metric-icon">●</span></div><div class="metric-value" style="font-size:21px">SIMULASI</div><div class="metric-note">Bukan CCTV fisik</div></div>
+  <div class="metric"><div class="metric-top">Sesi pemantauan <span class="metric-icon">◷</span></div><div class="metric-value" id="monitorDuration">00:00</div><div class="metric-note">Waktu sejak halaman dibuka</div></div>
+  <div class="metric"><div class="metric-top">Catatan hari ini <span class="metric-icon">▤</span></div><div class="metric-value" id="incidentCount">0</div><div class="metric-note">Catatan lokal pada perangkat ini</div></div>
+ </div>
+ <div class="section-head"><div><h3>Live virtual feed</h3><p>Pilih ruang untuk melihat simulasi visual.</p></div><span class="tiny-label">DEMO · NO REAL VIDEO</span></div>
+ <div class="monitor-layout">
+  <div class="panel">
+   <div class="virtual-feed scene-a" id="virtualFeed">
+    <div class="feed-grid"></div><div class="feed-scan"></div><div class="feed-room" id="feedRoom">RUANG KERJA UTAMA</div>
+    <div class="feed-top"><span><i class="rec-dot"></i> SIMULATED FEED</span><span id="feedCode">CAM-01</span></div>
+    <div class="feed-bottom"><span id="feedLocation">LANTAI 1 · AREA A</span><span id="feedTime">--:--:--</span></div>
+    <div class="feed-object obj-desk"></div><div class="feed-object obj-window"></div><div class="feed-object obj-plant">♧</div>
+   </div>
+   <div class="feed-controls"><button class="secondary" id="feedPrev">← Sebelumnya</button><strong id="feedName">CAM-01 · Ruang Kerja Utama</strong><button class="secondary" id="feedNext">Berikutnya →</button></div>
+   <div class="feed-actions"><button class="secondary" id="recordIncident">＋ Catat kejadian</button><button class="secondary" id="fullscreenFeed">⛶ Layar penuh</button></div>
+   <p class="notice">Label “SIMULATED FEED” selalu ditampilkan agar simulasi tidak disalahartikan sebagai pengawasan nyata.</p>
+  </div>
+  <div class="panel"><div class="section-head" style="margin:0 0 12px"><div><h3>Daftar kamera virtual</h3><p>Empat area kantor</p></div><span class="tiny-label">4 VIEW</span></div><div id="virtualCameraList" class="virtual-camera-list"></div></div>
+ </div>
+ <div class="section-head"><div><h3>Log pemantauan</h3><p>Catatan simulasi tersimpan di browser perangkat ini.</p></div><button class="secondary" id="clearIncidents">Bersihkan log</button></div>
+ <div class="panel" id="incidentLog"><p class="notice">Belum ada catatan pemantauan.</p></div>
+</section>
+<section class="page" id="page-assistant"><div class="section-head"><div><h3>Assistant AI Owner</h3><p>Ruang instruksi dan perencanaan pribadi pemilik.</p></div><span class="tiny-label">MODE LOKAL</span></div><div class="panel assistant-box"><div class="assistant-intro"><div class="ai-symbol">✧</div><div><strong>Assistant AI Owner</strong><small>Asisten strategis · mode panduan lokal, AI eksternal belum terhubung</small></div></div><div class="chat-log" id="chatLog"><div class="bubble">Halo, OWNER. Saya siap membantu menyusun prioritas LB Intelligence. Saat ini saya berjalan dalam mode demo lokal, jadi jawaban belum dihasilkan oleh model AI eksternal. Coba tulis rencana atau pertanyaan untuk melihat alur antarmukanya.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Tulis instruksi atau ide bisnis..." autocomplete="off" required><button type="submit">Kirim</button></form><div class="notice">Pesan tidak dikirim ke server dan tidak memanggil AI sungguhan pada versi ini. Jangan masukkan informasi rahasia.</div></div></section>
 <section class="page" id="page-team"><div class="section-head"><div><h3>Struktur Tim Virtual</h3><p>Daftar fungsi awal untuk merancang alur kerja. Belum merupakan agen AI aktif.</p></div><span class="tiny-label">10 PERAN</span></div><div class="team-grid" id="teamGrid"></div><p class="notice">Nama jabatan di bawah adalah rancangan fungsi awal, bukan daftar nama karyawan virtual yang sudah terverifikasi dari catatan lama.</p></section>
-<section class="page" id="page-shorts"><div class="section-head"><div><h3>AI Shorts Studio</h3><p>Kelola ide awal produksi video pendek. Data disimpan sementara di browser.</p></div><button class="primary" id="addIdea">＋ Tambah ide</button></div><div class="panel" style="margin-bottom:13px"><h3 style="margin-top:0">Alur produksi</h3><div class="pipeline"><span class="pipe current">1. Ide</span><span class="pipe">2. Naskah</span><span class="pipe">3. Produksi AI</span><span class="pipe">4. Pemeriksaan</span><span class="pipe">5. Persetujuan OWNER</span><span class="pipe">6. Publikasi</span></div><p class="notice">Belum terhubung ke generator video atau YouTube. Publikasi tetap menunggu persetujuan OWNER.</p></div><div class="shorts-grid" id="ideas"></div></section>
-<section class="page" id="page-reports"><div class="section-head"><div><h3>Laporan & Aktivitas</h3><p>Ringkasan status aplikasi saat ini.</p></div><span class="tiny-label">STATUS JUJUR</span></div><div class="panel"><div class="report-row"><span>Versi antarmuka</span><strong>0.1 · Fondasi MVP</strong></div><div class="report-row"><span>Login & manajemen akses</span><strong>Terhubung · OWNER</strong></div><div class="report-row"><span>Database profil & aktivitas</span><strong>Supabase terhubung</strong></div><div class="report-row"><span>Assistant AI eksternal</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Generator video</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Pencatatan aktivitas</span><strong>Login & logout</strong></div><div class="report-row"><span>Transaksi / pendapatan</span><strong>Belum dicatat</strong></div></div><div class="panel" style="margin-top:14px"><div class="section-head" style="margin-bottom:12px"><div><h3 style="margin:0">Riwayat aktivitas</h3><p>30 aktivitas terbaru yang tercatat di database.</p></div><button class="secondary" id="refreshActivity" type="button">↻ Muat ulang</button></div><div id="activityLogList"><p class="notice">Memuat riwayat aktivitas…</p></div></div></section>
-<footer class="footer"><span>© <span id="year"></span> LB INTELLIGENCE · POWER LUMBANBATU</span><span>PREMIUM AI BUSINESS PLATFORM · MVP 0.1</span></footer>
+<section class="page" id="page-shorts"><div class="section-head"><div><h3>AI Shorts Studio</h3><p>Kelola ide awal produksi video pendek. Ide tersimpan di browser/perangkat ini.</p></div><button class="primary" id="addIdea">＋ Tambah ide</button></div><div class="panel" style="margin-bottom:13px"><h3 style="margin-top:0">Alur produksi</h3><div class="pipeline"><span class="pipe current">1. Ide</span><span class="pipe">2. Naskah</span><span class="pipe">3. Produksi AI</span><span class="pipe">4. Pemeriksaan</span><span class="pipe">5. Persetujuan OWNER</span><span class="pipe">6. Publikasi</span></div><p class="notice">Belum terhubung ke generator video atau YouTube. Publikasi tetap menunggu persetujuan OWNER.</p></div><div class="shorts-grid" id="ideas"></div></section>
+<section class="page" id="page-tasks">
+ <div class="section-head"><div><h3>Pusat Tugas & Operasional</h3><p>Buat, prioritaskan, dan pantau pekerjaan harian.</p></div><button class="primary" id="addTask">＋ Tambah tugas</button></div>
+ <div class="metrics">
+  <div class="metric"><div class="metric-top">Total tugas</div><div class="metric-value" id="taskTotal">0</div><div class="metric-note">Semua catatan lokal</div></div>
+  <div class="metric"><div class="metric-top">Belum selesai</div><div class="metric-value" id="taskOpen">0</div><div class="metric-note">Perlu ditindaklanjuti</div></div>
+  <div class="metric"><div class="metric-top">Selesai</div><div class="metric-value" id="taskDone">0</div><div class="metric-note">Ditandai selesai</div></div>
+  <div class="metric"><div class="metric-top">Prioritas tinggi</div><div class="metric-value" id="taskHigh">0</div><div class="metric-note">Tugas mendesak terbuka</div></div>
+ </div>
+ <div class="panel"><div class="task-toolbar"><input id="taskSearch" placeholder="Cari tugas..." aria-label="Cari tugas"><select id="taskFilter"><option value="all">Semua status</option><option value="open">Belum selesai</option><option value="done">Selesai</option></select></div><div id="taskList"><p class="notice">Belum ada tugas. Tambahkan tugas pertama.</p></div></div>
+ <p class="notice">Data tugas disimpan pada browser/perangkat ini (localStorage), belum disinkronkan ke Supabase.</p>
+</section>
+<section class="page" id="page-finance">
+ <div class="section-head"><div><h3>Keuangan & Arus Kas</h3><p>Pencatatan pemasukan dan pengeluaran sederhana.</p></div><button class="primary" id="addTransaction">＋ Catat transaksi</button></div>
+ <div class="metrics">
+  <div class="metric"><div class="metric-top">Pemasukan</div><div class="metric-value" id="incomeTotal">Rp0</div><div class="metric-note">Akumulasi catatan</div></div>
+  <div class="metric"><div class="metric-top">Pengeluaran</div><div class="metric-value" id="expenseTotal">Rp0</div><div class="metric-note">Akumulasi catatan</div></div>
+  <div class="metric"><div class="metric-top">Saldo bersih</div><div class="metric-value" id="netTotal">Rp0</div><div class="metric-note">Pemasukan dikurangi pengeluaran</div></div>
+  <div class="metric"><div class="metric-top">Transaksi</div><div class="metric-value" id="transactionCount">0</div><div class="metric-note">Jumlah catatan lokal</div></div>
+ </div>
+ <div class="panel"><div class="section-head" style="margin:0 0 10px"><div><h3>Daftar transaksi</h3><p>Catatan terbaru ditampilkan lebih dahulu.</p></div></div><div id="transactionList"><p class="notice">Belum ada transaksi.</p></div></div>
+ <p class="notice">Catatan keuangan disimpan pada browser/perangkat ini, bukan pembukuan resmi dan belum tersinkron ke Supabase. Jangan masukkan data rekening atau informasi rahasia.</p>
+</section>
+<section class="page" id="page-reports"><div class="section-head"><div><h3>Laporan & Aktivitas</h3><p>Ringkasan status aplikasi saat ini.</p></div><span class="tiny-label">STATUS JUJUR</span></div><div class="panel"><div class="report-row"><span>Versi antarmuka</span><strong>0.2 · Command Suite</strong></div><div class="report-row"><span>Login & manajemen akses</span><strong>Terhubung · OWNER</strong></div><div class="report-row"><span>Database profil & aktivitas</span><strong>Supabase terhubung</strong></div><div class="report-row"><span>Assistant AI eksternal</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Generator video</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Pencatatan aktivitas</span><strong>Login & logout</strong></div><div class="report-row"><span>Transaksi / pendapatan</span><strong>Belum dicatat</strong></div></div><div class="panel" style="margin-top:14px"><div class="section-head" style="margin-bottom:12px"><div><h3 style="margin:0">Riwayat aktivitas</h3><p>30 aktivitas terbaru yang tercatat di database.</p></div><button class="secondary" id="refreshActivity" type="button">↻ Muat ulang</button></div><div id="activityLogList"><p class="notice">Memuat riwayat aktivitas…</p></div></div></section>
+<footer class="footer"><span>© <span id="year"></span> LB INTELLIGENCE · POWER LUMBANBATU</span><span>PREMIUM AI BUSINESS PLATFORM · MVP 0.2</span></footer>
 </main></div><div id="toast" class="toast" role="status" hidden></div>
 <script>
-const titles={overview:'Selamat datang, OWNER',office:'CCTV Virtual Office',assistant:'Assistant AI Owner',team:'Tim Virtual LB Intelligence',shorts:'AI Shorts Studio',reports:'Laporan & Aktivitas'};
+const titles={overview:'Selamat datang, OWNER',office:'CCTV Virtual Office',tasks:'Tugas & Operasional',finance:'Keuangan & Arus Kas',assistant:'Assistant AI Owner',team:'Tim Virtual LB Intelligence',shorts:'AI Shorts Studio',reports:'Laporan & Aktivitas'};
 const team=[['✧','Assistant AI Owner','Asisten pribadi & penasihat strategis'],['♜','CEO & Strategi','Perencanaan dan prioritas bisnis'],['⌕','Riset & Analitik','Riset pasar dan analisis peluang'],['▶','Produksi Konten','Naskah dan pengelolaan konten'],['↗','Pemasaran & Penjualan','Distribusi dan strategi pemasaran'],['⌘','Pengembangan Produk','Rancangan produk digital'],['◇','Keuangan & Audit','Pencatatan biaya dan hasil'],['✓','QA & Kepatuhan','Pemeriksaan mutu dan risiko'],['▤','Asisten Eksekutif','Administrasi dan penjadwalan'],['⚙','Operasional & Support','Alur kerja dan dukungan teknis']];
-let ideas=[{title:'Misteri di Hutan Terlarang',desc:'Seorang pendaki menemukan sinyal radio misterius jauh di dalam hutan. Buat pembuka yang kuat dan akhir menggantung.',stage:'Ide awal'},{title:'Pintu yang Muncul Tengah Malam',desc:'Cerita misteri sinematik tentang pintu asing yang muncul di lorong rumah kosong.',stage:'Ide awal'}];
+let ideas=JSON.parse(localStorage.getItem('lb_ideas_v2')||'null')||[{title:'Misteri di Hutan Terlarang',desc:'Seorang pendaki menemukan sinyal radio misterius jauh di dalam hutan. Buat pembuka yang kuat dan akhir menggantung.',stage:'Ide awal'},{title:'Pintu yang Muncul Tengah Malam',desc:'Cerita misteri sinematik tentang pintu asing yang muncul di lorong rumah kosong.',stage:'Ide awal'}];
 const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);let toastTimer;
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');if(page==='reports'&&typeof window.loadActivityLogs==='function')window.loadActivityLogs();window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 $('#teamGrid').innerHTML=team.map(t=>`<div class="team-card"><div class="avatar">${t[0]}</div><div><strong>${t[1]}</strong><small>${t[2]}</small><div class="team-status">Direncanakan · belum aktif</div></div></div>`).join('');
-function renderIdeas(){$('#ideas').innerHTML=ideas.map((it,i)=>`<article class="short-card"><div class="short-top"><h4>${escapeHtml(it.title)}</h4><span class="status">${escapeHtml(it.stage)}</span></div><p>${escapeHtml(it.desc)}</p><button class="secondary" data-edit="${i}">Buat draf naskah (demo)</button> <button class="secondary" data-delete="${i}">Hapus</button></article>`).join('');$('#ideaCount').textContent=ideas.length;$('#ideas').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.edit;toast('Fitur AI belum terhubung. Ide “'+ideas[i].title+'” siap menjadi masukan untuk modul naskah nanti.')}));$('#ideas').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{ideas.splice(+b.dataset.delete,1);renderIdeas();toast('Ide dihapus dari tampilan lokal.')}))}
+function renderIdeas(){localStorage.setItem('lb_ideas_v2',JSON.stringify(ideas));$('#ideas').innerHTML=ideas.map((it,i)=>`<article class="short-card"><div class="short-top"><h4>${escapeHtml(it.title)}</h4><span class="status">${escapeHtml(it.stage)}</span></div><p>${escapeHtml(it.desc)}</p><button class="secondary" data-edit="${i}">Buat draf naskah (demo)</button> <button class="secondary" data-delete="${i}">Hapus</button></article>`).join('');$('#ideaCount').textContent=ideas.length;$('#ideas').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.edit;toast('Fitur AI belum terhubung. Ide “'+ideas[i].title+'” siap menjadi masukan untuk modul naskah nanti.')}));$('#ideas').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{ideas.splice(+b.dataset.delete,1);renderIdeas();toast('Ide dihapus dari tampilan lokal.')}))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('#addIdea').addEventListener('click',()=>{const title=prompt('Judul ide video:');if(!title||!title.trim())return;const desc=prompt('Ringkasan ide:')||'Belum ada ringkasan.';ideas.unshift({title:title.trim(),desc:desc.trim(),stage:'Ide awal'});renderIdeas();toast('Ide ditambahkan di browser ini. Belum tersimpan ke database.')});renderIdeas();
+$('#addIdea').addEventListener('click',()=>{const title=prompt('Judul ide video:');if(!title||!title.trim())return;const desc=prompt('Ringkasan ide:')||'Belum ada ringkasan.';ideas.unshift({title:title.trim(),desc:desc.trim(),stage:'Ide awal'});renderIdeas();toast('Ide tersimpan di browser/perangkat ini.')});renderIdeas();
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#chatInput');const msg=input.value.trim();if(!msg)return;const log=$('#chatLog');const user=document.createElement('div');user.className='bubble user';user.textContent=msg;log.appendChild(user);const answer=document.createElement('div');answer.className='bubble';answer.textContent='Instruksi diterima di antarmuka demo. Saya belum terhubung ke model AI, jadi belum bisa menganalisis atau menjalankan perintah ini. Langkah berikutnya adalah menghubungkan backend AI dengan kunci API yang disimpan aman di server.';log.appendChild(answer);input.value='';log.scrollTop=log.scrollHeight});
 const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);$('#year').textContent=now.getFullYear();
 </script>
@@ -279,4 +365,100 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
 })();
 </script>
 
+
+<script>
+(() => {
+ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+ const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ // Virtual office: intentionally simulated, never represents real surveillance.
+ const cams=[
+  {code:'CAM-01',name:'Ruang Kerja Utama',loc:'LANTAI 1 · AREA A',scene:'scene-a',icon:'▦'},
+  {code:'CAM-02',name:'Ruang Produksi',loc:'LANTAI 1 · AREA B',scene:'scene-b',icon:'▤'},
+  {code:'CAM-03',name:'Ruang Strategi',loc:'LANTAI 2 · AREA C',scene:'scene-c',icon:'▣'},
+  {code:'CAM-04',name:'Area Operasional',loc:'LANTAI 1 · AREA D',scene:'scene-d',icon:'◫'}
+ ];
+ let camIndex=0, started=Date.now();
+ let incidents=read('lb_virtual_incidents_v2',[]);
+ function renderCam(){
+  const c=cams[camIndex],feed=$('#virtualFeed');if(!feed)return;
+  feed.className='virtual-feed '+c.scene;
+  $('#feedRoom').textContent=c.name.toUpperCase();$('#feedCode').textContent=c.code;
+  $('#feedLocation').textContent=c.loc;$('#feedName').textContent=c.code+' · '+c.name;
+  $('#virtualCameraList').innerHTML=cams.map((x,i)=>`<button class="virtual-cam ${i===camIndex?'active':''}" data-cam="${i}"><span class="cam-thumb">${x.icon}</span><span style="flex:1"><strong>${x.code} · ${x.name}</strong><small>${x.loc}</small></span><span class="status ok">DEMO</span></button>`).join('');
+  $$('#virtualCameraList [data-cam]').forEach(b=>b.addEventListener('click',()=>{camIndex=+b.dataset.cam;renderCam()}));
+ }
+ function renderIncidents(){
+  const el=$('#incidentLog');if(!el)return;
+  $('#incidentCount').textContent=incidents.length;
+  el.innerHTML=incidents.length?incidents.slice().reverse().map(x=>`<div class="report-row"><div><strong>${safe(x.camera)}</strong><div class="notice">${safe(x.note)}</div></div><small style="color:var(--muted);white-space:nowrap">${safe(x.time)}</small></div>`).join(''):'<p class="notice">Belum ada catatan pemantauan.</p>';
+ }
+ $('#feedPrev')?.addEventListener('click',()=>{camIndex=(camIndex+cams.length-1)%cams.length;renderCam()});
+ $('#feedNext')?.addEventListener('click',()=>{camIndex=(camIndex+1)%cams.length;renderCam()});
+ $('#recordIncident')?.addEventListener('click',()=>{
+  const note=prompt('Catatan pemantauan (contoh: simulasi pemeriksaan area):');if(!note||!note.trim())return;
+  incidents.push({camera:cams[camIndex].code,note:note.trim(),time:new Date().toLocaleString('id-ID')});
+  write('lb_virtual_incidents_v2',incidents);renderIncidents();window.toast?.('Catatan simulasi disimpan.');
+ });
+ $('#clearIncidents')?.addEventListener('click',()=>{if(!incidents.length)return;if(confirm('Hapus seluruh catatan simulasi pada perangkat ini?')){incidents=[];write('lb_virtual_incidents_v2',incidents);renderIncidents()}});
+ $('#fullscreenFeed')?.addEventListener('click',()=>{const el=$('#virtualFeed');if(el?.requestFullscreen)el.requestFullscreen().catch(()=>window.toast?.('Layar penuh tidak tersedia di browser ini.'))});
+ function tick(){
+  const d=new Date(),time=d.toLocaleTimeString('id-ID');
+  if($('#officeClock'))$('#officeClock').textContent=time;
+  if($('#feedTime'))$('#feedTime').textContent=time;
+  if($('#monitorDuration')){let s=Math.floor((Date.now()-started)/1000);$('#monitorDuration').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ }
+ renderCam();renderIncidents();tick();setInterval(tick,1000);
+
+ // Task management: browser-local data only.
+ let tasks=read('lb_tasks_v2',[]);
+ function renderTasks(){
+  const list=$('#taskList');if(!list)return;
+  const q=($('#taskSearch')?.value||'').toLowerCase(),filter=$('#taskFilter')?.value||'all';
+  const shown=tasks.filter(t=>(t.title+' '+t.note).toLowerCase().includes(q)&&(filter==='all'||(filter==='done'?t.done:!t.done)));
+  $('#taskTotal').textContent=tasks.length;$('#taskOpen').textContent=tasks.filter(t=>!t.done).length;
+  $('#taskDone').textContent=tasks.filter(t=>t.done).length;$('#taskHigh').textContent=tasks.filter(t=>!t.done&&t.priority==='Tinggi').length;
+  $('#overviewTaskCount').textContent=tasks.filter(t=>!t.done).length;
+  list.innerHTML=shown.length?shown.map(t=>`<div class="task-item ${t.done?'done':''}"><input type="checkbox" data-task-toggle="${t.id}" ${t.done?'checked':''} aria-label="Tandai selesai"><div class="task-item-main"><strong>${safe(t.title)}</strong><small>${safe(t.note||'Tanpa catatan')} · ${safe(t.due||'Tanpa tenggat')}</small></div><span class="priority">${safe(t.priority)}</span><button data-task-delete="${t.id}">Hapus</button></div>`).join(''):'<p class="notice">Tidak ada tugas yang cocok.</p>';
+  list.querySelectorAll('[data-task-toggle]').forEach(b=>b.addEventListener('change',()=>{let t=tasks.find(x=>x.id===b.dataset.taskToggle);if(t)t.done=b.checked;write('lb_tasks_v2',tasks);renderTasks()}));
+  list.querySelectorAll('[data-task-delete]').forEach(b=>b.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==b.dataset.taskDelete);write('lb_tasks_v2',tasks);renderTasks()}));
+ }
+ $('#addTask')?.addEventListener('click',()=>{
+  const title=prompt('Nama tugas:');if(!title?.trim())return;
+  const note=prompt('Catatan singkat (boleh kosong):')||'';
+  const priority=prompt('Prioritas: Rendah, Sedang, atau Tinggi','Sedang')||'Sedang';
+  const due=prompt('Tenggat (contoh: 20 Des 2026; boleh kosong):')||'';
+  tasks.unshift({id:crypto.randomUUID?.()||String(Date.now()),title:title.trim(),note:note.trim(),priority:['Rendah','Sedang','Tinggi'].includes(priority)?priority:'Sedang',due,done:false});
+  write('lb_tasks_v2',tasks);renderTasks();window.toast?.('Tugas disimpan di perangkat ini.');
+ });
+ $('#taskSearch')?.addEventListener('input',renderTasks);$('#taskFilter')?.addEventListener('change',renderTasks);renderTasks();
+
+ // Finance ledger: local-only notes, not bank integration or official accounting.
+ let transactions=read('lb_transactions_v2',[]);
+ function renderFinance(){
+  const income=transactions.filter(t=>t.type==='Masuk').reduce((a,t)=>a+t.amount,0);
+  const expense=transactions.filter(t=>t.type==='Keluar').reduce((a,t)=>a+t.amount,0);
+  $('#incomeTotal').textContent=rupiah(income);$('#expenseTotal').textContent=rupiah(expense);
+  $('#netTotal').textContent=rupiah(income-expense);$('#transactionCount').textContent=transactions.length;
+  $('#overviewNet').textContent=rupiah(income-expense);
+  $('#transactionList').innerHTML=transactions.length?transactions.map(t=>`<div class="transaction-item"><div><strong>${safe(t.title)}</strong><small>${safe(t.type)} · ${safe(t.date)}</small></div><strong class="${t.type==='Masuk'?'money-in':'money-out'}">${t.type==='Masuk'?'+':'−'}${rupiah(t.amount)}</strong><button data-tx-delete="${t.id}">Hapus</button></div>`).join(''):'<p class="notice">Belum ada transaksi.</p>';
+  $('#transactionList').querySelectorAll('[data-tx-delete]').forEach(b=>b.addEventListener('click',()=>{transactions=transactions.filter(t=>t.id!==b.dataset.txDelete);write('lb_transactions_v2',transactions);renderFinance()}));
+ }
+ $('#addTransaction')?.addEventListener('click',()=>{
+  const type=prompt('Jenis transaksi: ketik Masuk atau Keluar','Masuk');if(!['Masuk','Keluar'].includes(type))return;
+  const title=prompt('Keterangan transaksi:');if(!title?.trim())return;
+  const raw=prompt('Nominal rupiah (angka saja):');const amount=Number(String(raw||'').replace(/[^\d]/g,''));if(!Number.isFinite(amount)||amount<=0){alert('Nominal tidak valid.');return}
+  transactions.unshift({id:crypto.randomUUID?.()||String(Date.now()),type,title:title.trim(),amount,date:new Date().toLocaleDateString('id-ID')});
+  write('lb_transactions_v2',transactions);renderFinance();window.toast?.('Transaksi dicatat di perangkat ini.');
+ });
+ renderFinance();
+
+ // Keep the dashboard data accurate after navigation and refresh.
+ const originalGo=window.go;
+ document.querySelectorAll('[data-page="tasks"],[data-page="finance"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderTasks();renderFinance()},0)));
+ document.querySelectorAll('[data-goto="tasks"],[data-goto="finance"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderTasks();renderFinance()},0)));
+})();
+</script>
 </body></html>
