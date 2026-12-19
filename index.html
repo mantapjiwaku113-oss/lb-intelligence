@@ -67,7 +67,7 @@
 <section class="page" id="page-assistant"><div class="section-head"><div><h3>Assistant AI Owner</h3><p>Ruang instruksi dan perencanaan pribadi pemilik.</p></div><span class="tiny-label">MODE LOKAL</span></div><div class="panel assistant-box"><div class="assistant-intro"><div class="ai-symbol">✧</div><div><strong>Assistant AI Owner</strong><small>Asisten strategis · AI belum terhubung</small></div></div><div class="chat-log" id="chatLog"><div class="bubble">Halo, OWNER. Saya siap membantu menyusun prioritas LB Intelligence. Saat ini saya berjalan dalam mode demo lokal, jadi jawaban belum dihasilkan oleh model AI eksternal. Coba tulis rencana atau pertanyaan untuk melihat alur antarmukanya.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Tulis instruksi atau ide bisnis..." autocomplete="off" required><button type="submit">Kirim</button></form><div class="notice">Pesan tidak dikirim ke server dan tidak memanggil AI sungguhan pada versi ini. Jangan masukkan informasi rahasia.</div></div></section>
 <section class="page" id="page-team"><div class="section-head"><div><h3>Struktur Tim Virtual</h3><p>Daftar fungsi awal untuk merancang alur kerja. Belum merupakan agen AI aktif.</p></div><span class="tiny-label">10 PERAN</span></div><div class="team-grid" id="teamGrid"></div><p class="notice">Nama jabatan di bawah adalah rancangan fungsi awal, bukan daftar nama karyawan virtual yang sudah terverifikasi dari catatan lama.</p></section>
 <section class="page" id="page-shorts"><div class="section-head"><div><h3>AI Shorts Studio</h3><p>Kelola ide awal produksi video pendek. Data disimpan sementara di browser.</p></div><button class="primary" id="addIdea">＋ Tambah ide</button></div><div class="panel" style="margin-bottom:13px"><h3 style="margin-top:0">Alur produksi</h3><div class="pipeline"><span class="pipe current">1. Ide</span><span class="pipe">2. Naskah</span><span class="pipe">3. Produksi AI</span><span class="pipe">4. Pemeriksaan</span><span class="pipe">5. Persetujuan OWNER</span><span class="pipe">6. Publikasi</span></div><p class="notice">Belum terhubung ke generator video atau YouTube. Publikasi tetap menunggu persetujuan OWNER.</p></div><div class="shorts-grid" id="ideas"></div></section>
-<section class="page" id="page-reports"><div class="section-head"><div><h3>Laporan & Aktivitas</h3><p>Ringkasan status aplikasi saat ini.</p></div><span class="tiny-label">STATUS JUJUR</span></div><div class="panel"><div class="report-row"><span>Versi antarmuka</span><strong>0.1 · Fondasi MVP</strong></div><div class="report-row"><span>Login & manajemen akses</span><strong>Belum dibuat</strong></div><div class="report-row"><span>Database persisten</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Assistant AI eksternal</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Generator video</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Aktivitas otomatis</span><strong>0 tercatat</strong></div><div class="report-row"><span>Transaksi / pendapatan</span><strong>Belum dicatat</strong></div></div></section>
+<section class="page" id="page-reports"><div class="section-head"><div><h3>Laporan & Aktivitas</h3><p>Ringkasan status aplikasi saat ini.</p></div><span class="tiny-label">STATUS JUJUR</span></div><div class="panel"><div class="report-row"><span>Versi antarmuka</span><strong>0.1 · Fondasi MVP</strong></div><div class="report-row"><span>Login & manajemen akses</span><strong>Terhubung · OWNER</strong></div><div class="report-row"><span>Database profil & aktivitas</span><strong>Supabase terhubung</strong></div><div class="report-row"><span>Assistant AI eksternal</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Generator video</span><strong>Belum terhubung</strong></div><div class="report-row"><span>Pencatatan aktivitas</span><strong>Login & logout</strong></div><div class="report-row"><span>Transaksi / pendapatan</span><strong>Belum dicatat</strong></div></div><div class="panel" style="margin-top:14px"><div class="section-head" style="margin-bottom:12px"><div><h3 style="margin:0">Riwayat aktivitas</h3><p>30 aktivitas terbaru yang tercatat di database.</p></div><button class="secondary" id="refreshActivity" type="button">↻ Muat ulang</button></div><div id="activityLogList"><p class="notice">Memuat riwayat aktivitas…</p></div></div></section>
 <footer class="footer"><span>© <span id="year"></span> LB INTELLIGENCE · POWER LUMBANBATU</span><span>PREMIUM AI BUSINESS PLATFORM · MVP 0.1</span></footer>
 </main></div><div id="toast" class="toast" role="status" hidden></div>
 <script>
@@ -76,7 +76,7 @@ const team=[['✧','Assistant AI Owner','Asisten pribadi & penasihat strategis']
 let ideas=[{title:'Misteri di Hutan Terlarang',desc:'Seorang pendaki menemukan sinyal radio misterius jauh di dalam hutan. Buat pembuka yang kuat dan akhir menggantung.',stage:'Ide awal'},{title:'Pintu yang Muncul Tengah Malam',desc:'Cerita misteri sinematik tentang pintu asing yang muncul di lorong rumah kosong.',stage:'Ide awal'}];
 const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);let toastTimer;
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
-function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');if(page==='reports'&&typeof window.loadActivityLogs==='function')window.loadActivityLogs();window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 $('#teamGrid').innerHTML=team.map(t=>`<div class="team-card"><div class="avatar">${t[0]}</div><div><strong>${t[1]}</strong><small>${t[2]}</small><div class="team-status">Direncanakan · belum aktif</div></div></div>`).join('');
 function renderIdeas(){$('#ideas').innerHTML=ideas.map((it,i)=>`<article class="short-card"><div class="short-top"><h4>${escapeHtml(it.title)}</h4><span class="status">${escapeHtml(it.stage)}</span></div><p>${escapeHtml(it.desc)}</p><button class="secondary" data-edit="${i}">Buat draf naskah (demo)</button> <button class="secondary" data-delete="${i}">Hapus</button></article>`).join('');$('#ideaCount').textContent=ideas.length;$('#ideas').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.edit;toast('Fitur AI belum terhubung. Ide “'+ideas[i].title+'” siap menjadi masukan untuk modul naskah nanti.')}));$('#ideas').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{ideas.splice(+b.dataset.delete,1);renderIdeas();toast('Ide dihapus dari tampilan lokal.')}))}
@@ -130,7 +130,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     confirmPasswordInput.disabled = !active;
   }
   async function verifyOwner(session) {
-    if (!session) { showLogin('Silakan masuk dengan akun OWNER.'); return; }
+    if (!session) { showLogin('Silakan masuk dengan akun OWNER.'); return false; }
     const { data: profile, error } = await supabaseClient
       .from('profiles')
       .select('id, full_name, role')
@@ -162,6 +162,46 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   }
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   showResetForm(false);
+
+  async function logActivity(action, details) {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session?.user?.id) return;
+    const { error } = await supabaseClient.from('activity_logs').insert({
+      user_id: session.user.id,
+      action,
+      details
+    });
+    if (error) {
+      console.warn('Gagal menyimpan aktivitas:', error.message);
+    } else if (typeof window.loadActivityLogs === 'function') {
+      window.loadActivityLogs();
+    }
+  }
+
+  window.loadActivityLogs = async function () {
+    const target = document.getElementById('activityLogList');
+    if (!target) return;
+    target.innerHTML = '<p class="notice">Memuat riwayat aktivitas…</p>';
+    const { data, error } = await supabaseClient
+      .from('activity_logs')
+      .select('action, details, created_at')
+      .order('created_at', { ascending: false })
+      .limit(30);
+    if (error) {
+      target.innerHTML = '<p class="notice">Riwayat belum dapat dimuat: ' + escapeHtml(error.message) + '</p>';
+      return;
+    }
+    if (!data || data.length === 0) {
+      target.innerHTML = '<p class="notice">Belum ada aktivitas tercatat. Login berikutnya akan muncul di sini.</p>';
+      return;
+    }
+    target.innerHTML = data.map(item => {
+      const date = new Date(item.created_at);
+      const formatted = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+      return '<div class="report-row" style="align-items:flex-start;gap:12px"><div><strong>' + escapeHtml(item.action) + '</strong><div class="notice" style="margin:4px 0 0">' + escapeHtml(item.details || '') + '</div></div><small style="white-space:nowrap;color:var(--muted)">' + escapeHtml(formatted) + '</small></div>';
+    }).join('');
+  };
+  document.getElementById('refreshActivity')?.addEventListener('click', window.loadActivityLogs);
 
   forgotButton.addEventListener('click', async () => {
     const email = emailInput.value.trim();
