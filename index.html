@@ -506,7 +506,16 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   if(btn){btn.disabled=true;btn.textContent='Mengimpor video...'}
   if(status)status.textContent='Menghubungi Coverr dan mengunduh klip. Mohon tunggu...';
   try{
-   const {data,error}=await client.functions.invoke('import-coverr-cctv',{body:{}});
+   // Ambil sesi OWNER terbaru dan teruskan access token secara eksplisit.
+   const {data:{session},error:sessionError}=await client.auth.getSession();
+   if(sessionError)throw sessionError;
+   if(!session?.access_token){
+    throw new Error('Sesi OWNER tidak ditemukan. Silakan login kembali.');
+   }
+   const {data,error}=await client.functions.invoke('import-coverr-cctv',{
+    body:{},
+    headers:{Authorization:`Bearer ${session.access_token}`}
+   });
    if(error)throw error;
    if(!data)throw new Error('Server tidak mengembalikan hasil.');
    const results=Array.isArray(data.results)?data.results:[];
