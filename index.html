@@ -121,6 +121,13 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     passwordInput.style.display = active ? 'none' : 'block';
     submit.style.display = active ? 'none' : 'block';
     forgotButton.style.display = active ? 'none' : 'block';
+
+    // Input password reset yang tersembunyi harus dinonaktifkan,
+    // agar validasi browser tidak menghalangi tombol Login.
+    const newPasswordInput = document.getElementById('newPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    newPasswordInput.disabled = !active;
+    confirmPasswordInput.disabled = !active;
   }
   async function verifyOwner(session) {
     if (!session) { showLogin('Silakan masuk dengan akun OWNER.'); return; }
@@ -154,6 +161,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     return;
   }
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  showResetForm(false);
 
   forgotButton.addEventListener('click', async () => {
     const email = emailInput.value.trim();
