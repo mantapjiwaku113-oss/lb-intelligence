@@ -140,12 +140,12 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     if (error) {
       await supabaseClient.auth.signOut();
       showLogin('Gagal membaca profil: ' + error.message + '. Periksa izin Data API dan RLS tabel profiles.');
-      return;
+      return false;
     }
     if (!profile || String(profile.role).toLowerCase() !== 'owner') {
       await supabaseClient.auth.signOut();
       showLogin('Akses ditolak. Akun ini tidak memiliki role OWNER.');
-      return;
+      return false;
     }
     const name = profile.full_name || 'OWNER';
     const chip = document.querySelector('.owner-chip');
@@ -154,6 +154,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     if (status) status.textContent = 'Login aktif · ' + name;
     gate.style.display = 'none';
     app.style.display = 'grid';
+    return true;
   }
 
   if (!window.supabase || !window.supabase.createClient) {
@@ -249,13 +250,15 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
     if (error) {
       showMessage('Login gagal: ' + error.message);
     } else {
-      await verifyOwner(data.session);
+      const isOwner = await verifyOwner(data.session);
+      if (isOwner) await logActivity('LOGIN', 'Login OWNER berhasil');
     }
     submit.disabled = false;
     submit.textContent = 'Masuk ke Dashboard';
   });
 
   logout.addEventListener('click', async () => {
+    await logActivity('LOGOUT', 'OWNER keluar dari dashboard');
     await supabaseClient.auth.signOut();
     showLogin('Anda sudah keluar dari dashboard.');
   });
