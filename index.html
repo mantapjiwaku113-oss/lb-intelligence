@@ -56,6 +56,44 @@
 .money-in{color:#9fdfb5}.money-out{color:#edaaa0}
 @media(max-width:900px){.monitor-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.virtual-feed{height:270px}.task-toolbar{flex-direction:column}.feed-controls strong{order:-1;flex-basis:100%}}
+
+/* LB VIRTUAL OFFICE SCENE UPGRADE v0.3 — illustrative rooms, not real CCTV */
+.virtual-feed{height:390px!important;background:linear-gradient(180deg,#405b49 0%,#304b3a 57%,#17271d 58%,#0e1b14 100%)!important;box-shadow:inset 0 0 55px #07120c99}
+.virtual-feed:before{inset:0 0 40% 0!important;background:linear-gradient(90deg,transparent 49.5%,#d7e4d522 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#d7e4d522 50%,transparent 50.5%)!important;background-size:100% 100%!important;opacity:.18!important}
+.virtual-feed:after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:43%;z-index:1;background:repeating-linear-gradient(90deg,#7b6744 0 2px,transparent 2px 90px),linear-gradient(180deg,#67583d,#302d20);clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);opacity:.85}
+.feed-grid,.feed-scan{display:none!important}
+.feed-room{top:12%!important;left:5%!important;transform:none!important;width:auto!important;padding:8px 12px;background:#07130dcc;border:1px solid #c4d0b044;border-radius:8px;font-size:12px!important;letter-spacing:2px!important;color:#f2e6c7!important}
+.feed-top,.feed-bottom{z-index:8!important}
+.feed-object{z-index:4!important}
+.obj-window{left:9%!important;top:25%!important;width:35%!important;height:35%!important;border:9px solid #718875!important;border-radius:3px;background:linear-gradient(145deg,#c3d7c0 0%,#80a78a 42%,#496f59 43%,#b5c9a7 44%,#668a70 100%)!important;box-shadow:0 7px 18px #07140c88,inset 0 0 0 3px #304b39!important}
+.obj-window:before,.obj-window:after{content:"";position:absolute;background:#536d55;z-index:2}
+.obj-window:before{width:7px;height:100%;left:50%}
+.obj-window:after{height:7px;width:100%;top:50%}
+.obj-desk{left:27%!important;bottom:24%!important;width:58%!important;height:13%!important;background:linear-gradient(180deg,#b59a65,#725632 65%,#453820)!important;border:2px solid #c4a875;border-radius:5px!important;box-shadow:0 12px 0 #473b28,0 18px 20px #050b0780!important}
+.obj-desk:before{content:"";position:absolute;left:7%;right:7%;top:100%;height:85px;border-left:9px solid #665337;border-right:9px solid #665337}
+.obj-desk:after{content:"";position:absolute;left:36%;top:-83px;width:92px;height:68px;border:6px solid #9ab39a;border-radius:5px;background:linear-gradient(145deg,#162a22,#07120e 70%);box-shadow:0 0 18px #9bc9a333}
+.obj-plant{left:5%!important;bottom:13%!important;font-size:58px!important;color:#b9d09d!important;text-shadow:0 3px 7px #000!important;z-index:5!important}
+/* Furniture silhouettes and room-specific layouts */
+.virtual-feed .feed-room:after{content:"  ·  LB INTELLIGENCE";font-size:9px;color:#c6b27c;letter-spacing:1px}
+.virtual-feed.scene-a{background:linear-gradient(180deg,#49664f 0%,#314b39 58%,#18281e 59%,#0e1a13 100%)!important}
+.virtual-feed.scene-a .obj-desk:after{content:"LB";display:grid;place-items:center;color:#d9c17d;font-size:12px;font-weight:900;letter-spacing:2px}
+.virtual-feed.scene-b{background:linear-gradient(180deg,#776447 0%,#4c4935 58%,#29291e 59%,#151b13 100%)!important}
+.virtual-feed.scene-b .obj-window{left:7%!important;width:25%!important;height:27%!important;background:linear-gradient(135deg,#a9b9a0,#657e65)!important}
+.virtual-feed.scene-b .obj-desk{left:40%!important;width:50%!important;height:19%!important;bottom:25%!important;background:linear-gradient(#a9a18b,#5d594b)!important}
+.virtual-feed.scene-b .obj-desk:after{content:"PRODUCTION";display:grid;place-items:center;left:12%;top:-58px;width:76%;height:48px;border:5px solid #7d8d79;background:linear-gradient(135deg,#17251e,#304538);color:#c8d8bd;font-size:9px;letter-spacing:1px}
+.virtual-feed.scene-b .obj-plant{display:none}
+.virtual-feed.scene-c{background:linear-gradient(180deg,#49616b 0%,#304650 58%,#1b2b30 59%,#101a1b 100%)!important}
+.virtual-feed.scene-c .obj-window{left:61%!important;width:29%!important;height:30%!important}
+.virtual-feed.scene-c .obj-desk{left:20%!important;width:60%!important;height:12%!important;bottom:29%!important;background:linear-gradient(#8f7957,#4c3e2d)!important}
+.virtual-feed.scene-c .obj-desk:after{content:"STRATEGY ROOM";display:grid;place-items:center;left:10%;top:-58px;width:80%;height:49px;border:5px solid #82969a;background:linear-gradient(135deg,#162b31,#2c4650);color:#e0d3a4;font-size:9px;letter-spacing:1px}
+.virtual-feed.scene-c .obj-plant{left:88%!important}
+.virtual-feed.scene-d{background:linear-gradient(180deg,#665448 0%,#493c32 58%,#211e19 59%,#121712 100%)!important}
+.virtual-feed.scene-d .obj-window{left:8%!important;width:27%!important;height:26%!important}
+.virtual-feed.scene-d .obj-desk{left:34%!important;width:57%!important;height:16%!important;bottom:24%!important;background:linear-gradient(#9b8660,#59472e)!important}
+.virtual-feed.scene-d .obj-desk:after{content:"OPERATIONS";display:grid;place-items:center;left:14%;top:-60px;width:72%;height:51px;border:5px solid #a28a69;background:linear-gradient(135deg,#1c2921,#3d4b37);color:#dfc990;font-size:9px;letter-spacing:1px}
+.virtual-feed.scene-d .obj-plant{left:6%!important}
+@media(max-width:600px){.virtual-feed{height:310px!important}.obj-desk:after{transform:scale(.8);transform-origin:bottom center}}
+
 </style>
 </head>
 <body>
@@ -103,14 +141,14 @@
  <div class="section-head"><div><h3>Prioritas bisnis</h3><p>Mulai dari proses yang mudah diuji dan berbiaya rendah.</p></div></div><div class="shorts-grid"><div class="short-card"><div class="short-top"><h4>01 · Produksi AI Shorts</h4><span class="status ok">PRIORITAS</span></div><p>Susun ide, naskah, prompt visual, lalu produksi dan periksa hasil sebelum dipublikasikan.</p><button class="secondary" data-goto="shorts">Buka Shorts Studio →</button></div><div class="short-card"><div class="short-top"><h4>02 · Otomatisasi bisnis</h4><span class="status">BERTAHAP</span></div><p>Catat tugas dan hasil terlebih dahulu, kemudian hubungkan integrasi AI dan otomatisasi sesuai kebutuhan.</p><button class="secondary" data-goto="team">Lihat struktur tim →</button></div></div>
 </section>
 <section class="page" id="page-office">
- <div class="welcome"><div><span class="pill">VIRTUAL OFFICE · SIMULASI</span><h3>Ruang kendali operasional</h3><p>Empat tampilan ruang virtual dengan indikator status, jam pemantauan, dan catatan kejadian. Semua feed adalah simulasi visual, bukan kamera atau rekaman nyata.</p></div><span class="tiny-label" id="officeClock">--:--:--</span></div>
+ <div class="welcome"><div><span class="pill">VIRTUAL OFFICE · SIMULASI</span><h3>Ruang kendali operasional</h3><p>Empat ilustrasi ruang kantor dengan tata letak dan perlengkapan berbeda, indikator status, jam pemantauan, dan catatan kejadian. Ini simulasi visual, bukan kamera atau rekaman nyata.</p></div><span class="tiny-label" id="officeClock">--:--:--</span></div>
  <div class="metrics">
   <div class="metric"><div class="metric-top">Kamera virtual <span class="metric-icon">▦</span></div><div class="metric-value">04</div><div class="metric-note">Tampilan simulasi</div></div>
   <div class="metric"><div class="metric-top">Status sistem <span class="metric-icon">●</span></div><div class="metric-value" style="font-size:21px">SIMULASI</div><div class="metric-note">Bukan CCTV fisik</div></div>
   <div class="metric"><div class="metric-top">Sesi pemantauan <span class="metric-icon">◷</span></div><div class="metric-value" id="monitorDuration">00:00</div><div class="metric-note">Waktu sejak halaman dibuka</div></div>
   <div class="metric"><div class="metric-top">Catatan hari ini <span class="metric-icon">▤</span></div><div class="metric-value" id="incidentCount">0</div><div class="metric-note">Catatan lokal pada perangkat ini</div></div>
  </div>
- <div class="section-head"><div><h3>Live virtual feed</h3><p>Pilih ruang untuk melihat simulasi visual.</p></div><span class="tiny-label">DEMO · NO REAL VIDEO</span></div>
+ <div class="section-head"><div><h3>Live virtual feed</h3><p>Pilih area kantor untuk melihat ilustrasi ruang yang berbeda.</p></div><span class="tiny-label">DEMO · NO REAL VIDEO</span></div>
  <div class="monitor-layout">
   <div class="panel">
    <div class="virtual-feed scene-a" id="virtualFeed">
