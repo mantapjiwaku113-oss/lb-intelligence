@@ -190,7 +190,7 @@
   <div class="metric"><div class="metric-top">Sesi pemantauan <span class="metric-icon">◷</span></div><div class="metric-value" id="monitorDuration">00:00</div><div class="metric-note">Waktu sejak halaman dibuka</div></div>
   <div class="metric"><div class="metric-top">Catatan hari ini <span class="metric-icon">▤</span></div><div class="metric-value" id="incidentCount">0</div><div class="metric-note">Catatan lokal pada perangkat ini</div></div>
  </div>
- <div class="section-head"><div><h3>Live virtual feed</h3><p>Video kantor bergerak dari koleksi klip per kamera. Klip yang sudah diputar tidak dipilih ulang selama 60 menit.</p></div><span class="tiny-label">VIDEO POOL · RANDOM 60 MIN</span></div>
+ <div class="section-head"><div><h3>Live virtual feed</h3><p>Video kantor bergerak dari koleksi klip per kamera. Klip diputar secara acak dan dapat dipilih ulang otomatis agar feed tetap berjalan.</p></div><span class="tiny-label">VIDEO POOL · AUTO LOOP</span></div>
  <div class="panel" style="margin-bottom:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
   <div><strong>Impor video kantor otomatis</strong><p class="notice" style="margin:4px 0 0">Ambil klip gratis dari Coverr dan simpan ke koleksi CCTV virtual Supabase.</p></div>
   <button class="primary" id="importCoverrBtn">＋ Impor video otomatis</button>
@@ -471,9 +471,9 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   {code:'CAM-03',name:'Ruang Strategi',loc:'LANTAI 2 · AREA C',scene:'scene-c',icon:'▣'},
   {code:'CAM-04',name:'Area Operasional',loc:'LANTAI 1 · AREA D',scene:'scene-d',icon:'◫'}
  ];
- let visualMode=true;
+ let visualMode=false;
  let camIndex=0, started=Date.now(), clipRows=[], currentClip=null, clipWaitTimer=null;
- const REPLAY_GUARD_MS=60*60*1000, historyKey='lb_cctv_clip_history_v1';
+ const REPLAY_GUARD_MS=0, historyKey='lb_cctv_clip_history_v1';
  let clipHistory=read(historyKey,{});
  let incidents=read('lb_virtual_incidents_v2',[]);
  const videoEl=$('#cctvVideo'), loadingEl=$('#cctvLoading');
@@ -500,7 +500,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   const available=eligibleClips(code);
   if(!available.length){
    const total=clipRows.filter(x=>x.camera_code===code&&x.is_active!==false).length;
-   showVideoMessage(total?'SEMUA KLIP KAMERA INI SUDAH DIPUTAR. MENUNGGU HINGGA 60 MENIT SEBELUM DIPILIH KEMBALI.':'BELUM ADA VIDEO UNTUK KAMERA INI. UNGGAH KLIP MP4 KE STORAGE DAN DAFTARKAN DI TABEL.');
+   showVideoMessage(total?'KOLEKSI KLIP SEDANG DIULANG OTOMATIS.':'BELUM ADA VIDEO UNTUK KAMERA INI. UNGGAH KLIP MP4 KE STORAGE DAN DAFTARKAN DI TABEL.');
    scheduleNextAvailable(code);return;
   }
   const next=pickRandom(available);currentClip=next;
