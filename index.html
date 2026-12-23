@@ -357,6 +357,7 @@
 <footer class="footer"><span>© <span id="year"></span> LB INTELLIGENCE · POWER LUMBANBATU</span><span>PREMIUM AI BUSINESS PLATFORM · MVP 0.2</span></footer>
 </main></div><div id="toast" class="toast" role="status" hidden></div>
 <script>
+const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);let toastTimer;
 const titles={overview:'Selamat datang, OWNER',office:'CCTV Virtual Office',tasks:'Tugas & Operasional',finance:'Keuangan & Arus Kas',assistant:'Assistant AI Owner',team:'Tim Virtual LB Intelligence',shorts:'AI Shorts Studio',reports:'Laporan & Aktivitas'};
 const divisions=[
  ['executive','Kantor Eksekutif','Strategi, keputusan, dan koordinasi'],
@@ -421,7 +422,7 @@ if(workerDivision){
  renderVirtualWorkers();
 }
 let ideas=JSON.parse(localStorage.getItem('lb_ideas_v2')||'null')||[{title:'Misteri di Hutan Terlarang',desc:'Seorang pendaki menemukan sinyal radio misterius jauh di dalam hutan. Buat pembuka yang kuat dan akhir menggantung.',stage:'Ide awal'},{title:'Pintu yang Muncul Tengah Malam',desc:'Cerita misteri sinematik tentang pintu asing yang muncul di lorong rumah kosong.',stage:'Ide awal'}];
-const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);let toastTimer;
+
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
 function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');if(page==='reports'&&typeof window.loadActivityLogs==='function')window.loadActivityLogs();if(page==='assistant'&&typeof loadOwnerAiThreads==='function')loadOwnerAiThreads();window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
