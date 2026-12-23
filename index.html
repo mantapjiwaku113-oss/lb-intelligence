@@ -187,6 +187,8 @@
 .ai-owner-chat .chat-log{min-height:230px;max-height:430px;overflow:auto}.ai-owner-chat .bubble{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.ai-owner-chat .bubble.assistant-pending{color:#d9c58e;border-style:dashed}
 #chatInput{min-height:42px}.ai-owner-chat .chat-form button:disabled{opacity:.55;cursor:wait}
 @media(max-width:760px){.ai-owner-grid{grid-template-columns:1fr}.ai-owner-sidebar{order:2}.ai-owner-chat{order:1}.ai-owner-sidebar #ownerAiThreads{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ai-owner-chat .chat-log{min-height:200px;max-height:52vh}}
+
+.shorts-create-panel{margin-bottom:14px}.shorts-create-panel label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}.shorts-create-panel input,.shorts-create-panel textarea{width:100%;box-sizing:border-box;background:#0b1711;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;font-size:12px}.shorts-create-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.shorts-project-list{display:grid;gap:10px}.shorts-project{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}.shorts-project-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.shorts-project h4{margin:0 0 5px;font-size:13px}.shorts-project p{font-size:11px;color:var(--muted);line-height:1.6;margin:7px 0}.shorts-project-meta{font-size:10px;color:var(--muted)}.shorts-workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.shorts-workflow div{border:1px solid var(--line);border-radius:8px;padding:8px;background:#0b1711}.shorts-workflow b{display:block;font-size:10px}.shorts-workflow small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.shorts-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shorts-team-grid>div{border:1px solid var(--line);border-radius:9px;padding:10px}.shorts-team-grid b{display:block;font-size:10px}.shorts-team-grid small{display:block;color:var(--muted);font-size:9px;margin-top:5px;line-height:1.5}@media(max-width:650px){.shorts-workflow,.shorts-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -330,7 +332,26 @@
  </div>
  <p class="notice">Catatan transparansi: 1.000 adalah kapasitas profil pekerja virtual yang disiapkan secara terstruktur, bukan 1.000 agen AI yang sedang berjalan. Profil dan pembagian tugas ini belum berarti semua pekerjaan sudah otomatis; koneksi AI, database, dan alur persetujuan akan dibangun serta diuji bertahap.</p>
 </section>
-<section class="page" id="page-shorts"><div class="section-head"><div><h3>AI Shorts Studio</h3><p>Kelola ide awal produksi video pendek. Ide tersimpan di browser/perangkat ini.</p></div><button class="primary" id="addIdea">＋ Tambah ide</button></div><div class="panel" style="margin-bottom:13px"><h3 style="margin-top:0">Alur produksi</h3><div class="pipeline"><span class="pipe current">1. Ide</span><span class="pipe">2. Naskah</span><span class="pipe">3. Produksi AI</span><span class="pipe">4. Pemeriksaan</span><span class="pipe">5. Persetujuan OWNER</span><span class="pipe">6. Publikasi</span></div><p class="notice">Belum terhubung ke generator video atau YouTube. Publikasi tetap menunggu persetujuan OWNER.</p></div><div class="shorts-grid" id="ideas"></div></section>
+<section class="page" id="page-shorts">
+ <div class="section-head"><div><h3>AI Shorts Studio · Virtual Media Department</h3><p>Pusat antrean produksi YouTube Shorts LB INTELLIGENCE. Proyek tersimpan di Supabase milik OWNER.</p></div><button class="secondary" id="refreshShorts" type="button">↻ Muat ulang</button></div>
+ <div class="metrics">
+  <div class="metric"><div class="metric-top">Antrean produksi</div><div class="metric-value" id="shortsQueued">0</div><div class="metric-note">Menunggu tim virtual</div></div>
+  <div class="metric"><div class="metric-top">Sedang diproses</div><div class="metric-value" id="shortsWorking">0</div><div class="metric-note">Tahap produksi</div></div>
+  <div class="metric"><div class="metric-top">Menunggu OWNER</div><div class="metric-value" id="shortsReview">0</div><div class="metric-note">Belum boleh dipublikasikan</div></div>
+  <div class="metric"><div class="metric-top">Sudah dipublikasikan</div><div class="metric-value" id="shortsPublished">0</div><div class="metric-note">Publikasi tercatat</div></div>
+ </div>
+ <div class="panel shorts-create-panel">
+  <div class="section-head" style="margin:0 0 12px"><div><h3>Perintah produksi baru</h3><p>OWNER menentukan tema; sistem mencatat pekerjaan dan penanggung jawab divisi.</p></div><span class="tiny-label">OWNER CONTROL</span></div>
+  <label for="shortsTitle">Judul / ide video</label><input id="shortsTitle" maxlength="160" placeholder="Contoh: Mengapa Venus memiliki hari yang sangat panjang?">
+  <label for="shortsTopic">Brief topik dan arahan</label><textarea id="shortsTopic" rows="3" maxlength="3000" placeholder="Tuliskan tema, sudut cerita, target penonton, atau fakta yang ingin dibahas."></textarea>
+  <div class="shorts-create-actions"><button class="primary" id="createShortsProject" type="button">＋ Tugaskan ke tim virtual</button><span class="notice" id="shortsStatus" role="status">Siap menerima perintah OWNER.</span></div>
+ </div>
+ <div class="section-head"><div><h3>Antrean dan hasil produksi</h3><p>Setiap proyek memiliki alur kerja dan penanggung jawab yang dapat dipantau.</p></div></div>
+ <div id="shortsProjects" class="shorts-project-list"><p class="notice">Login OWNER diperlukan untuk memuat proyek.</p></div>
+ <div class="panel" style="margin-top:13px"><h3 style="margin-top:0">Struktur tim produksi</h3><div class="shorts-team-grid">
+  <div><b>01 · Researcher</b><small>Riset topik dan verifikasi fakta</small></div><div><b>02 · Scriptwriter</b><small>Naskah, hook, dan alur cerita</small></div><div><b>03 · Producer</b><small>Konsep adegan, narasi, dan aset</small></div><div><b>04 · Video Editor</b><small>Perakitan visual, audio, dan subtitle</small></div><div><b>05 · Quality Control</b><small>Pemeriksaan fakta dan mutu hasil</small></div><div><b>06 · OWNER</b><small>Persetujuan akhir sebelum publikasi</small></div>
+ </div><p class="notice" style="margin-top:12px">Status jujur: antrean dan penugasan kini disimpan di Supabase. Eksekusi AI untuk riset, naskah, suara, dan rendering video belum diaktifkan; tidak ada video yang diklaim selesai sebelum file hasil benar-benar tersedia. Integrasi generator akan diaktifkan setelah mesin produksi dan sumber daya tanpa biaya tersedia.</p></div>
+</section>
 <section class="page" id="page-tasks">
  <div class="section-head"><div><h3>Pusat Tugas & Operasional</h3><p>Buat, prioritaskan, dan pantau pekerjaan harian.</p></div><button class="primary" id="addTask">＋ Tambah tugas</button></div>
  <div class="metrics">
@@ -421,13 +442,44 @@ if(workerDivision){
  $('#workerNext').addEventListener('click',()=>{workerPage++;renderVirtualWorkers()});
  renderVirtualWorkers();
 }
-let ideas=JSON.parse(localStorage.getItem('lb_ideas_v2')||'null')||[{title:'Misteri di Hutan Terlarang',desc:'Seorang pendaki menemukan sinyal radio misterius jauh di dalam hutan. Buat pembuka yang kuat dan akhir menggantung.',stage:'Ide awal'},{title:'Pintu yang Muncul Tengah Malam',desc:'Cerita misteri sinematik tentang pintu asing yang muncul di lorong rumah kosong.',stage:'Ide awal'}];
+let shortsProjects=[];
 
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000)}
-function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');if(page==='reports'&&typeof window.loadActivityLogs==='function')window.loadActivityLogs();if(page==='assistant'&&typeof loadOwnerAiThreads==='function')loadOwnerAiThreads();window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){if(!titles[page])return;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page];$('#sidebar').classList.remove('open');if(page==='reports'&&typeof window.loadActivityLogs==='function')window.loadActivityLogs();if(page==='assistant'&&typeof loadOwnerAiThreads==='function')loadOwnerAiThreads();if(page==='shorts'&&typeof loadShortsProjects==='function')loadShortsProjects();window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 
-function renderIdeas(){localStorage.setItem('lb_ideas_v2',JSON.stringify(ideas));$('#ideas').innerHTML=ideas.map((it,i)=>`<article class="short-card"><div class="short-top"><h4>${escapeHtml(it.title)}</h4><span class="status">${escapeHtml(it.stage)}</span></div><p>${escapeHtml(it.desc)}</p><button class="secondary" data-edit="${i}">Buat draf naskah (demo)</button> <button class="secondary" data-delete="${i}">Hapus</button></article>`).join('');$('#ideaCount').textContent=ideas.length;$('#ideas').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.edit;toast('Fitur AI belum terhubung. Ide “'+ideas[i].title+'” siap menjadi masukan untuk modul naskah nanti.')}));$('#ideas').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{ideas.splice(+b.dataset.delete,1);renderIdeas();toast('Ide dihapus dari tampilan lokal.')}))}
+function setShortsStatus(message,isError=false){const el=$('#shortsStatus');if(el){el.textContent=message;el.style.color=isError?'#f0a0a0':''}}
+function renderShortsProjects(){
+ const list=$('#shortsProjects');if(!list)return;
+ const counts={queued:0,working:0,review:0,published:0};
+ shortsProjects.forEach(p=>{if(p.status==='queued')counts.queued++;else if(['research','script','production','quality_check'].includes(p.status))counts.working++;else if(['owner_review','approved'].includes(p.status))counts.review++;else if(p.status==='published')counts.published++});
+ $('#shortsQueued').textContent=counts.queued;$('#shortsWorking').textContent=counts.working;$('#shortsReview').textContent=counts.review;$('#shortsPublished').textContent=counts.published;
+ if(!shortsProjects.length){list.innerHTML='<div class="panel"><p class="notice">Belum ada perintah produksi. Buat proyek pertama untuk menugaskan tim virtual.</p></div>';return}
+ const stages=[['Researcher Virtual','Riset & verifikasi'],['Scriptwriter Virtual','Naskah Shorts'],['Producer Virtual','Narasi & konsep visual'],['Video Editor Virtual','Editing & subtitle'],['Quality Control Virtual','Pemeriksaan hasil'],['OWNER','Persetujuan publikasi']];
+ list.innerHTML=shortsProjects.map(p=>{const wf=Array.isArray(p.workflow)?p.workflow:[];return '<article class="shorts-project"><div class="shorts-project-head"><div><h4>'+escapeHtml(p.title)+'</h4><div class="shorts-project-meta">Dibuat '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(new Date(p.created_at))+'</div></div><span class="status">'+escapeHtml(String(p.status||'queued').replaceAll('_',' ').toUpperCase())+'</span></div><p>'+escapeHtml(p.topic||'Tidak ada brief tambahan.')+'</p><div class="shorts-workflow">'+stages.map((st,i)=>{const item=wf[i]||{};return '<div><b>'+escapeHtml(st[0])+'</b><small>'+escapeHtml(st[1])+' · '+escapeHtml(item.status||'waiting')+'</small></div>'}).join('')+'</div></article>'}).join('');
+}
+async function loadShortsProjects(){
+ const client=window.lbSupabaseClient;if(!client){setShortsStatus('Sesi OWNER belum siap. Login ulang.',true);return}
+ const list=$('#shortsProjects');if(list)list.innerHTML='<div class="panel"><p class="notice">Memuat antrean dari Supabase...</p></div>';
+ const {data,error}=await client.from('shorts_projects').select('id,title,topic,status,workflow,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){if(list)list.innerHTML='<div class="panel"><p class="notice">Antrean belum dapat dimuat. Jalankan SQL migration AI Shorts Studio di Supabase, lalu muat ulang. Detail: '+escapeHtml(error.message)+'</p></div>';setShortsStatus('Database belum siap. Perlu jalankan migration.',true);return}
+ shortsProjects=data||[];renderShortsProjects();setShortsStatus('Antrean tersinkron dengan Supabase.');
+}
+$('#createShortsProject').addEventListener('click',async()=>{
+ const title=$('#shortsTitle').value.trim(),topic=$('#shortsTopic').value.trim(),client=window.lbSupabaseClient;
+ if(title.length<3){setShortsStatus('Isi judul minimal 3 karakter.',true);$('#shortsTitle').focus();return}
+ if(!client){setShortsStatus('Login OWNER diperlukan untuk menyimpan proyek.',true);return}
+ const btn=$('#createShortsProject');btn.disabled=true;setShortsStatus('Menyimpan perintah kerja ke Supabase...');
+ try{
+  const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user)throw new Error('Sesi OWNER tidak ditemukan.');
+  const workflow=[{stage:'research',worker:'Researcher Virtual',status:'queued'},{stage:'script',worker:'Scriptwriter Virtual',status:'waiting'},{stage:'production',worker:'Producer Virtual',status:'waiting'},{stage:'editing',worker:'Video Editor Virtual',status:'waiting'},{stage:'quality_check',worker:'Quality Control Virtual',status:'waiting'},{stage:'owner_review',worker:'OWNER',status:'locked'}];
+  const {error}=await client.from('shorts_projects').insert({owner_id:user.id,title,topic,status:'queued',workflow});
+  if(error)throw error;
+  $('#shortsTitle').value='';$('#shortsTopic').value='';await loadShortsProjects();setShortsStatus('Perintah tersimpan. Tim produksi tercatat dalam antrean.');
+ }catch(err){setShortsStatus('Gagal menyimpan: '+(err?.message||'kesalahan tidak diketahui'),true)}
+ finally{btn.disabled=false}
+});
+$('#refreshShorts').addEventListener('click',loadShortsProjects);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#addIdea').addEventListener('click',()=>{const title=prompt('Judul ide video:');if(!title||!title.trim())return;const desc=prompt('Ringkasan ide:')||'Belum ada ringkasan.';ideas.unshift({title:title.trim(),desc:desc.trim(),stage:'Ide awal'});renderIdeas();toast('Ide tersimpan di browser/perangkat ini.')});renderIdeas();
 let ownerAiThreadId=null,ownerAiBusy=false,ownerAiRecognition=null,ownerAiVoiceEnabled=true;
