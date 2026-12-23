@@ -73,6 +73,43 @@ Deno.serve(async (req) => {
       return json(403, { error: "Akses Assistant AI Owner hanya untuk akun OWNER." });
     }
 
+    // Load the OWNER's real operating context. Missing v2 tables are reported to the model,
+    // but do not break the original conversational assistant during staged deployment.
+    let companyContext: Record<string, unknown> = {
+      company_name: "LB INTELLIGENCE",
+      vision: "Membangun perusahaan digital berbasis AI yang menghasilkan pendapatan.",
+      primary_goal: "Memvalidasi dan meluncurkan sumber pendapatan digital pertama yang berkelanjutan.",
+      context_status: "default_context",
+    };
+    let workContext: unknown[] = [];
+    let approvalContext: unknown[] = [];
+    const { data: companyProfile, error: companyError } = await supabase
+      .from("owner_ai_company_profile").select("*").eq("owner_id", user.id).maybeSingle();
+    if (companyError) {
+      companyContext.context_status = "operations_migration_not_available";
+    } else if (companyProfile) {
+      companyContext = companyProfile;
+      companyContext.context_status = "loaded_from_database";
+    } else {
+      const { data: createdProfile } = await supabase
+        .from("owner_ai_company_profile").insert({ owner_id: user.id }).select("*").single();
+      if (createdProfile) {
+        companyContext = { ...createdProfile, context_status: "initialized_default" };
+      }
+    }
+    const { data: workItems, error: workError } = await supabase
+      .from("owner_ai_work_items")
+      .select("id,division_code,title,description,priority,status,requires_approval,due_at,created_at")
+      .eq("owner_id", user.id).not("status", "in", '("completed","cancelled")')
+      .order("created_at", { ascending: false }).limit(15);
+    if (!workError) workContext = workItems ?? [];
+    const { data: approvals, error: approvalError } = await supabase
+      .from("owner_ai_approvals")
+      .select("id,action_type,title,details,risk_level,estimated_cost,currency,status,created_at")
+      .eq("owner_id", user.id).eq("status", "pending")
+      .order("created_at", { ascending: false }).limit(10);
+    if (!approvalError) approvalContext = approvals ?? [];
+
     const body = await req.json();
     const message = String(body?.message ?? "").trim();
     let threadId = body?.thread_id ? String(body.thread_id) : null;
@@ -111,7 +148,18 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${openAiKey}` },
       body: JSON.stringify({
         model,
-        instructions: SYSTEM_INSTRUCTIONS + `\nNama OWNER pada profil: ${profile.full_name || "POWER LUMBANBATU"}.`,
+        instructions: SYSTEM_INSTRUCTIONS + `
+Nama OWNER pada profil: ${profile.full_name || "POWER LUMBANBATU"}.
+KONTEKS OPERASIONAL AKTUAL (data berikut berasal dari database, bukan asumsi):
+${JSON.stringify({ company: companyContext, active_work_items: workContext, pending_approvals: approvalContext })}
+Aturan kerja tambahan:
+- Mulai dengan memahami sasaran utama perusahaan dan status pekerjaan yang tercatat.
+- Jika OWNER meminta strategi pendapatan, prioritaskan validasi pasar murah/cepat, pelanggan nyata, biaya awal rendah, dan jalur monetisasi yang terukur.
+- Jika merekomendasikan pekerjaan divisi, tulis usulan tugas dengan divisi penanggung jawab, hasil yang harus diserahkan, prioritas, dan metrik keberhasilan.
+- Jangan menyatakan tugas sudah masuk antrean atau disetujui; saat ini percakapan ini hanya menghasilkan analisis dan usulan. Database tugas dan persetujuan belum dapat diubah oleh model.
+- Untuk rencana bisnis, pisahkan: fakta database, asumsi, rekomendasi, risiko, estimasi biaya, dan langkah pertama.
+- Jangan mengarang omzet, saldo, pelanggan, produk aktif, atau performa pemasaran bila data tidak tersedia.`,
+
         input: history,
         max_output_tokens: 1400,
       }),
