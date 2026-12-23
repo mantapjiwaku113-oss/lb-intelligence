@@ -8,7 +8,7 @@ Open the Supabase project SQL Editor and run the complete SQL in:
 
 `supabase/migrations/202612230001_owner_ai.sql`
 
-This creates private OWNER conversation and message tables with Row Level Security.
+Run these migrations in order in the Supabase SQL Editor:\n\n1. `supabase/migrations/202612230001_owner_ai.sql` — private OWNER conversation and message history.\n2. `supabase/migrations/202612230002_owner_ai_operations.sql` — company profile, executive work queue, and OWNER approval register.\n\nAll three operational tables use Row Level Security so an authenticated OWNER can access only their own records.
 
 ## 2. Add the server-side AI secret
 
@@ -49,3 +49,16 @@ If the function is not deployed or the migration is not applied, the UI will sho
 ## Current scope
 
 The Assistant AI Owner can reason over the company context and persist conversations. It does not yet execute payments, publish content, alter business data, or dispatch work to divisions. Those capabilities must be implemented as separate permission-checked tools with OWNER approval gates.
+
+
+## Assistant AI Owner — executive operating foundation
+
+The second migration adds:
+
+- `owner_ai_company_profile`: company vision, primary business goal, target market, revenue target, operating budget, and constraints.
+- `owner_ai_work_items`: proposed work and progress statuses for division-level execution.
+- `owner_ai_approvals`: explicit OWNER approval records for sensitive or external actions.
+
+The Edge Function now attempts to load the company profile, open work items, and pending approvals and provides that real database context to the model. If the second migration has not yet been applied, the conversational assistant can still respond using its default company context.
+
+**Important current limitation:** the model can analyze and propose plans, but it cannot yet create work items, approve actions, publish content, spend money, or execute division tasks. Those actions must be implemented as separately permission-checked tools with an OWNER approval flow. A conversation response is not proof that work was executed.
