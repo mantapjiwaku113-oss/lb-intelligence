@@ -456,13 +456,13 @@ function renderShortsProjects(){
  $('#shortsQueued').textContent=counts.queued;$('#shortsWorking').textContent=counts.working;$('#shortsReview').textContent=counts.review;$('#shortsPublished').textContent=counts.published;
  if(!shortsProjects.length){list.innerHTML='<div class="panel"><p class="notice">Belum ada perintah produksi. Buat proyek pertama untuk menugaskan tim virtual.</p></div>';return}
  const stages=[['Researcher Virtual','Riset & verifikasi'],['Scriptwriter Virtual','Naskah Shorts'],['Producer Virtual','Narasi & konsep visual'],['Video Editor Virtual','Editing & subtitle'],['Quality Control Virtual','Pemeriksaan hasil'],['OWNER','Persetujuan publikasi']];
- list.innerHTML=shortsProjects.map(p=>{const wf=Array.isArray(p.workflow)?p.workflow:[];return '<article class="shorts-project"><div class="shorts-project-head"><div><h4>'+escapeHtml(p.title)+'</h4><div class="shorts-project-meta">Dibuat '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(new Date(p.created_at))+'</div></div><span class="status">'+escapeHtml(String(p.status||'queued').replaceAll('_',' ').toUpperCase())+'</span></div><p>'+escapeHtml(p.topic||'Tidak ada brief tambahan.')+'</p><div class="shorts-workflow">'+stages.map((st,i)=>{const item=wf[i]||{};return '<div><b>'+escapeHtml(st[0])+'</b><small>'+escapeHtml(st[1])+' · '+escapeHtml(item.status||'waiting')+'</small></div>'}).join('')+'</div></article>'}).join('');
+ list.innerHTML=shortsProjects.map(p=>{const wf=Array.isArray(p.workflow)?p.workflow:[];const research=Array.isArray(p.research)?p.research:[];return '<article class="shorts-project"><div class="shorts-project-head"><div><h4>'+escapeHtml(p.title)+'</h4><div class="shorts-project-meta">Dibuat '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(new Date(p.created_at))+'</div></div><span class="status">'+escapeHtml(String(p.status||'queued').replaceAll('_',' ').toUpperCase())+'</span></div><p>'+escapeHtml(p.topic||'Tidak ada brief tambahan.')+'</p><button class="btn btn-secondary shorts-research-btn" data-research-id="'+escapeHtml(p.id)+'" '+(p.status==='script'||p.status==='production'||p.status==='quality_check'||p.status==='owner_review'||p.status==='approved'||p.status==='published'?'disabled':'')+'>Jalankan Researcher Virtual</button>'+(research.length?'<div class="shorts-research-results"><b>Hasil riset ('+research.length+')</b><ol>'+research.map(x=>'<li><a href="'+escapeHtml(x.link||'#')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title||'Sumber')+'</a><small> '+escapeHtml(x.published||'')+'</small><p>'+escapeHtml(x.summary||'')+'</p></li>').join('')+'</ol></div>':'')+'<div class="shorts-workflow">'+stages.map((st,i)=>{const item=wf[i]||{};return '<div><b>'+escapeHtml(st[0])+'</b><small>'+escapeHtml(st[1])+' · '+escapeHtml(item.status||'waiting')+'</small></div>'}).join('')+'</div></article>'}).join('');
 }
 async function loadShortsProjects(){
  const client=window.lbSupabaseClient;if(!client){setShortsStatus('Sesi OWNER belum siap. Login ulang.',true);return}
  const list=$('#shortsProjects');if(list)list.innerHTML='<div class="panel"><p class="notice">Memuat antrean dari Supabase...</p></div>';
- const {data,error}=await client.from('shorts_projects').select('id,title,topic,status,workflow,created_at').order('created_at',{ascending:false}).limit(50);
- if(error){if(list)list.innerHTML='<div class="panel"><p class="notice">Antrean belum dapat dimuat. Jalankan SQL migration AI Shorts Studio di Supabase, lalu muat ulang. Detail: '+escapeHtml(error.message)+'</p></div>';setShortsStatus('Database belum siap. Perlu jalankan migration.',true);return}
+ const {data,error}=await client.from('shorts_projects').select('id,title,topic,status,workflow,research,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){if(list)list.innerHTML='<div class="panel"><p class="notice">Antrean belum dapat dimuat. Jalankan migration AI Shorts Studio terbaru di Supabase. Detail: '+escapeHtml(error.message)+'</p></div>';setShortsStatus('Database belum siap. Perlu jalankan migration.',true);return}
  shortsProjects=data||[];renderShortsProjects();setShortsStatus('Antrean tersinkron dengan Supabase.');
 }
 $('#createShortsProject').addEventListener('click',async()=>{
@@ -475,9 +475,20 @@ $('#createShortsProject').addEventListener('click',async()=>{
   const workflow=[{stage:'research',worker:'Researcher Virtual',status:'queued'},{stage:'script',worker:'Scriptwriter Virtual',status:'waiting'},{stage:'production',worker:'Producer Virtual',status:'waiting'},{stage:'editing',worker:'Video Editor Virtual',status:'waiting'},{stage:'quality_check',worker:'Quality Control Virtual',status:'waiting'},{stage:'owner_review',worker:'OWNER',status:'locked'}];
   const {error}=await client.from('shorts_projects').insert({owner_id:user.id,title,topic,status:'queued',workflow});
   if(error)throw error;
-  $('#shortsTitle').value='';$('#shortsTopic').value='';await loadShortsProjects();setShortsStatus('Perintah tersimpan. Tim produksi tercatat dalam antrean.');
+  $('#shortsTitle').value='';$('#shortsTopic').value='';await loadShortsProjects();setShortsStatus('Perintah tersimpan. Researcher Virtual siap dijalankan.');
  }catch(err){setShortsStatus('Gagal menyimpan: '+(err?.message||'kesalahan tidak diketahui'),true)}
  finally{btn.disabled=false}
+});
+$('#shortsProjects').addEventListener('click',async(event)=>{
+ const btn=event.target.closest('[data-research-id]');if(!btn)return;
+ const client=window.lbSupabaseClient;if(!client){setShortsStatus('Login OWNER diperlukan.',true);return}
+ btn.disabled=true;btn.textContent='Researcher sedang mencari sumber...';setShortsStatus('Mengambil sumber publik gratis dan menyimpan hasil riset...');
+ try{
+  const {data,error}=await client.functions.invoke('shorts-researcher',{body:{project_id:btn.dataset.researchId}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  await loadShortsProjects();setShortsStatus('Riset selesai: '+(data?.count||0)+' sumber publik tersimpan. Periksa sumber sebelum lanjut ke naskah.');
+ }catch(err){btn.disabled=false;btn.textContent='Coba Researcher lagi';setShortsStatus('Researcher gagal: '+(err?.message||'kesalahan tidak diketahui'),true)}
 });
 $('#refreshShorts').addEventListener('click',loadShortsProjects);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
