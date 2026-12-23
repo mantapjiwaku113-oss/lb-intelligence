@@ -878,6 +878,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
    </div>
    <div class="ai-cctv-info"><div class="ai-cctv-name">${w[0]}</div><div class="ai-cctv-task">${w[1]}</div><div class="ai-cctv-status"><span>${motionLabels[i]} · SIMULASI</span><span>DEMO</span></div></div>
   </article>`).join('');
+  grid.innerHTML = workersSvg; // v3.0 fix: render all 12 generated panels into the page
  }
  renderWorkerCctv();
  // v0.6: random CCTV clip pools, separated by camera. Simulated stock footage, not live surveillance.
