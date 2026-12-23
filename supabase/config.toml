@@ -1,0 +1,4 @@
+project_id = "yoafwzpfctdazejqigej"
+
+[functions.owner-assistant]
+verify_jwt = true
