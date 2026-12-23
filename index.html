@@ -141,6 +141,41 @@
 #virtualFeed .cctv-live-video{display:block!important;visibility:visible!important;opacity:1!important;}
 #virtualFeed:not(.visual-mode) .cctv-live-video{z-index:3!important;}
 
+/* v1.0 · Conversational AI Owner avatar and voice desk */
+.ai-owner-grid{grid-template-columns:minmax(180px,220px) minmax(0,1fr)}
+.ai-owner-chat{background:linear-gradient(155deg,#10251c 0%,#0b1712 62%,#101d25 100%);border-color:#315b46;box-shadow:0 16px 45px rgba(0,0,0,.22)}
+.ai-owner-stage{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.22fr);gap:16px;align-items:center;padding:16px;border:1px solid #315b46;border-radius:16px;background:radial-gradient(ellipse at 45% 45%,rgba(37,112,80,.28),transparent 65%),linear-gradient(135deg,#0b1b14,#101b22);overflow:hidden}
+.ai-robot-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;position:relative}
+.ai-robot-orbit{position:absolute;width:220px;height:220px;border:1px solid rgba(91,211,164,.22);border-radius:50%;box-shadow:0 0 35px rgba(55,200,145,.09),inset 0 0 35px rgba(55,200,145,.06)}
+.ai-robot{position:relative;width:148px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:ownerRobotFloat 4s ease-in-out infinite}
+.ai-robot-head{width:112px;height:105px;border:2px solid #79d9b2;border-radius:43% 43% 40% 40%;background:linear-gradient(145deg,#e7f4ec,#8eafa1 55%,#243d36);position:relative;box-shadow:0 0 24px rgba(74,220,164,.28),inset 0 -10px 20px rgba(0,0,0,.22)}
+.ai-robot-head:before,.ai-robot-head:after{content:"";position:absolute;top:43px;width:8px;height:22px;border-radius:8px;background:#52d9ff;box-shadow:0 0 12px #52d9ff}
+.ai-robot-head:before{left:-9px}.ai-robot-head:after{right:-9px}
+.ai-robot-eyes{display:flex;gap:27px;justify-content:center;padding-top:37px}
+.ai-robot-eyes i{display:block;width:12px;height:17px;border-radius:50%;background:#143d38;box-shadow:0 0 10px #38c9c1}
+.ai-robot-mouth{width:26px;height:8px;border-bottom:3px solid #267a67;border-radius:0 0 18px 18px;margin:14px auto 0}
+.ai-robot-body{width:120px;height:70px;margin-top:5px;border:2px solid #7cc9a8;border-radius:28px 28px 16px 16px;background:linear-gradient(145deg,#dbe9df,#6d9281 60%,#1a3029);position:relative}
+.ai-robot-body:before{content:"LB";position:absolute;left:0;right:0;top:17px;text-align:center;font-weight:900;font-size:22px;letter-spacing:2px;color:#d8b66b;text-shadow:0 0 12px rgba(216,182,107,.65)}
+.ai-robot-body:after{content:"";position:absolute;width:24px;height:5px;left:46px;bottom:8px;border-radius:8px;background:#45d9ce;box-shadow:0 0 12px #45d9ce}
+@keyframes ownerRobotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ai-robot-speaking .ai-robot-mouth{height:13px;animation:ownerRobotTalk .22s ease-in-out infinite alternate}
+@keyframes ownerRobotTalk{from{transform:scaleX(.7);height:4px}to{transform:scaleX(1.25);height:13px}}
+.ai-robot-listening .ai-robot-orbit{border-color:#52d9ff;box-shadow:0 0 35px rgba(82,217,255,.25)}
+.ai-robot-caption{z-index:2;margin-top:9px;text-align:center}.ai-robot-caption strong{display:block;color:#e8f4ed;font-size:13px}.ai-robot-caption small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.ai-owner-greeting h3{font-size:clamp(19px,2.5vw,27px);margin:0 0 9px;color:#f1d99d}.ai-owner-greeting p{font-size:12px;line-height:1.75;color:#c3d2c8;margin:0 0 14px}
+.ai-owner-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ai-owner-capability{padding:9px;border:1px solid #2c4a3a;border-radius:10px;background:rgba(12,32,23,.72);font-size:10px;color:#d9e8df}
+.ai-owner-capability b{display:block;color:#e7c97e;font-size:11px;margin-bottom:4px}
+.ai-owner-proactive{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.ai-owner-proactive button{min-height:66px;text-align:left;white-space:normal;line-height:1.5}
+.ai-owner-proactive button b{display:block;color:#e8cc83;margin-bottom:3px}
+.ai-voice-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0}
+.ai-voice-controls button{display:flex;align-items:center;gap:7px}
+.ai-voice-state{font-size:10px;color:var(--muted);margin-left:auto}
+.ai-voice-state.active{color:#63d8ad}
+.ai-owner-chat .chat-log{min-height:180px;max-height:390px}
+@media(max-width:760px){.ai-owner-stage{grid-template-columns:1fr}.ai-robot-wrap{min-height:210px}.ai-robot-orbit{width:185px;height:185px}.ai-robot{transform:scale(.88)}.ai-owner-proactive{grid-template-columns:1fr}.ai-owner-greeting{text-align:center}.ai-owner-capabilities{grid-template-columns:1fr 1fr}.ai-voice-state{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ai-robot{animation:none}.ai-robot-speaking .ai-robot-mouth{animation:none}}
 /* v0.9.1 · Executive AI Owner workspace */
 .ai-owner-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:#0c1b13;font-size:10px;flex-wrap:wrap}
 .ai-owner-grid{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:12px;align-items:stretch}
@@ -245,12 +280,37 @@
  <div class="ai-owner-grid">
   <aside class="panel ai-owner-sidebar"><button class="primary" id="newOwnerAiThread" type="button">＋ Percakapan baru</button><h4>Riwayat percakapan</h4><div id="ownerAiThreads"><p class="notice">Riwayat dimuat setelah login OWNER.</p></div><div class="notice">Riwayat percakapan tersimpan pada database Supabase khusus akun OWNER.</div></aside>
   <div class="panel assistant-box ai-owner-chat">
-   <div class="assistant-intro"><div class="ai-symbol">✧</div><div><strong>Chief of Staff · LB INTELLIGENCE</strong><small>Strategi · prioritas · koordinasi divisi · pengawasan hasil</small></div></div>
+   <div class="ai-owner-stage">
+    <div class="ai-robot-wrap" id="aiRobotWrap">
+     <div class="ai-robot-orbit"></div>
+     <div class="ai-robot" aria-label="Avatar robot Assistant AI Owner"><div class="ai-robot-head"><div class="ai-robot-eyes"><i></i><i></i></div><div class="ai-robot-mouth"></div></div><div class="ai-robot-body"></div></div>
+     <div class="ai-robot-caption"><strong>ASSISTANT AI OWNER</strong><small>EXECUTIVE AI · LB INTELLIGENCE</small></div>
+    </div>
+    <div class="ai-owner-greeting"><h3>Halo, OWNER. Saya siap membantu.</h3><p>Saya akan berpikir bersama Anda, memberi saran, menemukan masalah, menyusun solusi, dan mencari peluang agar LB INTELLIGENCE berkembang serta menghasilkan pendapatan.</p>
+     <div class="ai-owner-capabilities">
+      <div class="ai-owner-capability"><b>✦ Strategi & solusi</b>Menganalisis masalah dan menentukan langkah terbaik.</div>
+      <div class="ai-owner-capability"><b>↗ Peluang pendapatan</b>Mencari ide produk, pelanggan, dan jalur monetisasi.</div>
+      <div class="ai-owner-capability"><b>▦ Pengawasan proyek</b>Menemukan hambatan dan menyarankan perbaikan.</div>
+      <div class="ai-owner-capability"><b>◎ Koordinasi divisi</b>Menyusun tugas dan target kerja yang terukur.</div>
+     </div>
+    </div>
+   </div>
    <div class="ai-owner-focus"><strong>Fokus kerja utama</strong><div class="ai-owner-tags"><span>Strategi bisnis</span><span>Riset pasar</span><span>Produk digital</span><span>Konten & YouTube</span><span>Pemasaran & penjualan</span><span>Keuangan & risiko</span><span>Operasional</span></div></div>
-   <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble">Selamat datang, OWNER. Saya Assistant AI Owner, pusat koordinasi LB INTELLIGENCE. Saya akan membantu menilai peluang, menyusun strategi, memecah pekerjaan lintas divisi, memantau prioritas, dan menyiapkan keputusan untuk persetujuan Anda. Mulailah dengan instruksi atau pilih salah satu fokus kerja di bawah.</div></div>
+   <div class="ai-owner-proactive">
+    <button class="secondary" type="button" data-ai-prompt="Bertindaklah sebagai penasihat utama. Audit kondisi LB INTELLIGENCE dari konteks yang tersedia, identifikasi kelemahan dan peluang terbesar, lalu berikan 5 tindakan paling penting berikutnya. Jangan mengarang data yang belum tersedia."><b>✦ Saran kemajuan proyek</b>Temukan prioritas dan solusi berikutnya</button>
+    <button class="secondary" type="button" data-ai-prompt="Buat strategi realistis untuk mendapatkan pendapatan pertama LB INTELLIGENCE. Pilih satu peluang paling layak diuji, jelaskan pelanggan sasaran, produk, cara menjual, biaya, risiko, dan eksperimen 7 hari."><b>↗ Cari peluang menghasilkan uang</b>Rencana menuju pendapatan pertama</button>
+    <button class="secondary" type="button" data-ai-prompt="Periksa risiko dan hambatan pengembangan LB INTELLIGENCE. Urutkan menurut dampak, jelaskan solusi praktis, dan apa yang harus saya setujui."><b>◎ Periksa masalah proyek</b>Deteksi hambatan dan risiko</button>
+    <button class="secondary" type="button" data-ai-prompt="Susun rencana kerja 7 hari untuk Assistant AI Owner dan divisi yang paling dibutuhkan. Tulis tugas, penanggung jawab divisi, hasil yang harus diserahkan, dan metrik keberhasilan. Jangan mengklaim tugas telah dijalankan."><b>▦ Rencana kerja 7 hari</b>Prioritas dan target mingguan</button>
+   </div>
+   <div class="ai-voice-controls">
+    <button class="secondary" type="button" id="aiVoiceListen" aria-label="Mulai berbicara dengan AI Owner">🎙 Bicara dengan AI</button>
+    <button class="secondary" type="button" id="aiVoiceStop">■ Hentikan suara</button>
+    <span class="ai-voice-state" id="aiVoiceState">Suara siap · gunakan Chrome dengan izin mikrofon</span>
+   </div>
+   <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble">Selamat datang, OWNER. Saya Assistant AI Owner. Anda dapat mengetik atau menekan tombol Bicara dengan AI. Saya akan membantu menilai peluang, menyusun strategi, dan memberi saran solusi untuk kemajuan perusahaan.</div></div>
    <div class="ai-owner-prompts"><button class="secondary" type="button" data-ai-prompt="Buat audit kondisi LB INTELLIGENCE saat ini. Pisahkan yang sudah berjalan, yang masih demo, risiko utama, dan 5 prioritas berikutnya.">Audit perusahaan</button><button class="secondary" type="button" data-ai-prompt="Susun strategi 30 hari untuk mulai menghasilkan pendapatan dari produk digital dengan modal dan biaya AI serendah mungkin.">Strategi pendapatan</button><button class="secondary" type="button" data-ai-prompt="Buat rencana kerja lintas 20 divisi, tentukan divisi yang harus aktif lebih dahulu dan alasan prioritasnya.">Koordinasi divisi</button><button class="secondary" type="button" data-ai-prompt="Analisis ide bisnis yang paling layak diuji terlebih dahulu. Buat asumsi, validasi pasar, biaya, risiko, dan metrik keberhasilan.">Analisis peluang</button></div>
-   <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Berikan instruksi kepada Assistant AI Owner..." autocomplete="off" maxlength="8000" required><button id="chatSend" type="submit">Kirim</button></form>
-   <div class="notice" id="ownerAiNotice">Percakapan akan diproses melalui Supabase Edge Function. Kunci API AI disimpan sebagai secret di server, bukan di browser. Tindakan eksternal tetap menunggu persetujuan OWNER.</div>
+   <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ketik pesan atau gunakan tombol Bicara dengan AI..." autocomplete="off" maxlength="8000" required><button id="chatSend" type="submit">Kirim</button></form>
+   <div class="notice" id="ownerAiNotice">Mode suara memakai pengenalan dan pembacaan suara yang tersedia di browser. Ketersediaan bahasa Indonesia bergantung pada perangkat/browser. Respons AI memerlukan Edge Function dan API yang sudah aktif.</div>
   </div>
  </div>
 </section>
@@ -369,7 +429,34 @@ $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)))
 function renderIdeas(){localStorage.setItem('lb_ideas_v2',JSON.stringify(ideas));$('#ideas').innerHTML=ideas.map((it,i)=>`<article class="short-card"><div class="short-top"><h4>${escapeHtml(it.title)}</h4><span class="status">${escapeHtml(it.stage)}</span></div><p>${escapeHtml(it.desc)}</p><button class="secondary" data-edit="${i}">Buat draf naskah (demo)</button> <button class="secondary" data-delete="${i}">Hapus</button></article>`).join('');$('#ideaCount').textContent=ideas.length;$('#ideas').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.edit;toast('Fitur AI belum terhubung. Ide “'+ideas[i].title+'” siap menjadi masukan untuk modul naskah nanti.')}));$('#ideas').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{ideas.splice(+b.dataset.delete,1);renderIdeas();toast('Ide dihapus dari tampilan lokal.')}))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#addIdea').addEventListener('click',()=>{const title=prompt('Judul ide video:');if(!title||!title.trim())return;const desc=prompt('Ringkasan ide:')||'Belum ada ringkasan.';ideas.unshift({title:title.trim(),desc:desc.trim(),stage:'Ide awal'});renderIdeas();toast('Ide tersimpan di browser/perangkat ini.')});renderIdeas();
-let ownerAiThreadId=null,ownerAiBusy=false;
+let ownerAiThreadId=null,ownerAiBusy=false,ownerAiRecognition=null,ownerAiVoiceEnabled=true;
+function setOwnerAiVoiceState(text,active=false){const el=$('#aiVoiceState');if(el){el.textContent=text;el.classList.toggle('active',active)}const robot=$('#aiRobotWrap');if(robot){robot.classList.toggle('ai-robot-listening',active&&text.toLowerCase().includes('mendengarkan'));robot.classList.toggle('ai-robot-speaking',active&&text.toLowerCase().includes('berbicara'))}}
+function speakOwnerAi(text){
+ if(!ownerAiVoiceEnabled||!('speechSynthesis' in window))return;
+ window.speechSynthesis.cancel();
+ const clean=String(text||'').replace(/https?:\\/\\/\\S+/g,'tautan').slice(0,5000);
+ const utterance=new SpeechSynthesisUtterance(clean);utterance.lang='id-ID';utterance.rate=1;utterance.pitch=1.02;
+ const voices=window.speechSynthesis.getVoices();const idVoice=voices.find(v=>/^id(-|_)/i.test(v.lang));if(idVoice)utterance.voice=idVoice;
+ utterance.onstart=()=>setOwnerAiVoiceState('AI sedang berbicara…',true);
+ utterance.onend=()=>setOwnerAiVoiceState('Suara siap · kamu bisa berbicara lagi');
+ utterance.onerror=()=>setOwnerAiVoiceState('Suara tidak tersedia di browser ini');
+ window.speechSynthesis.speak(utterance);
+}
+function startOwnerAiListening(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){setOwnerAiVoiceState('Pengenalan suara tidak didukung. Gunakan Chrome terbaru atau ketik pesan.');return}
+ if(ownerAiBusy){setOwnerAiVoiceState('Tunggu jawaban AI selesai dahulu.');return}
+ if(ownerAiRecognition){try{ownerAiRecognition.stop()}catch(e){}}
+ const recognition=new SpeechRecognition();ownerAiRecognition=recognition;recognition.lang='id-ID';recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>setOwnerAiVoiceState('Mendengarkan… silakan bicara',true);
+ recognition.onresult=event=>{const spoken=event.results?.[0]?.[0]?.transcript||'';if(spoken){$('#chatInput').value=spoken;setOwnerAiVoiceState('Ucapan diterima · mengirim ke AI');$('#chatForm').requestSubmit()}};
+ recognition.onerror=event=>setOwnerAiVoiceState(event.error==='not-allowed'?'Izin mikrofon ditolak. Aktifkan izin mikrofon browser.':'Mikrofon berhenti: '+event.error);
+ recognition.onend=()=>{if(ownerAiRecognition===recognition)ownerAiRecognition=null;if(!ownerAiBusy&&$('#aiVoiceState')?.textContent.includes('Mendengarkan'))setOwnerAiVoiceState('Suara siap · tekan Bicara dengan AI untuk mencoba lagi')};
+ try{recognition.start()}catch(e){setOwnerAiVoiceState('Mikrofon belum siap. Coba lagi.')}
+}
+$('#aiVoiceListen').addEventListener('click',startOwnerAiListening);
+$('#aiVoiceStop').addEventListener('click',()=>{if(ownerAiRecognition){try{ownerAiRecognition.stop()}catch(e){}ownerAiRecognition=null}if('speechSynthesis'in window)window.speechSynthesis.cancel();setOwnerAiVoiceState('Suara dihentikan')});
+
 function appendOwnerAiBubble(role,content,extraClass=''){const node=document.createElement('div');node.className='bubble '+(role==='user'?'user':'')+' '+extraClass;node.textContent=content;$('#chatLog').appendChild(node);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;return node}
 function setOwnerAiStatus(text,ok=false){const el=$('#ownerAiStatus');if(el){el.textContent=text;el.classList.toggle('ok',ok)}}
 async function loadOwnerAiThreads(){
@@ -413,7 +500,7 @@ $('#chatForm').addEventListener('submit',async e=>{
   const {data,error}=await client.functions.invoke('owner-assistant',{body:{message:msg,thread_id:ownerAiThreadId}});
   pending.remove();
   if(error||data?.error){const reason=data?.error||error?.message||'Layanan AI belum tersedia.';appendOwnerAiBubble('assistant','Belum dapat memproses instruksi. '+reason);setOwnerAiStatus('PERLU KONFIGURASI');}
-  else{ownerAiThreadId=data.thread_id;appendOwnerAiBubble('assistant',data.answer);setOwnerAiStatus('TERHUBUNG · '+(data.model||'AI'),true);await loadOwnerAiThreads();}
+  else{ownerAiThreadId=data.thread_id;appendOwnerAiBubble('assistant',data.answer);setOwnerAiStatus('TERHUBUNG · '+(data.model||'AI'),true);speakOwnerAi(data.answer);await loadOwnerAiThreads();}
  }catch(err){pending.remove();appendOwnerAiBubble('assistant','Koneksi Assistant AI terputus: '+(err?.message||'Kesalahan tidak diketahui'));setOwnerAiStatus('KONEKSI GAGAL');}
  finally{ownerAiBusy=false;$('#chatSend').disabled=false;input.focus()}
 });
