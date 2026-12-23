@@ -136,6 +136,10 @@
 .virtual-feed .cctv-loading.hidden{display:none}
 .virtual-feed .feed-room,.virtual-feed .feed-top,.virtual-feed .feed-bottom{z-index:8!important}
 .cctv-live-video::-webkit-media-controls{display:none!important}
+
+/* v0.8.2 — keep the actual video element visible above the simulated room backdrop */
+#virtualFeed .cctv-live-video{display:block!important;visibility:visible!important;opacity:1!important;}
+#virtualFeed:not(.visual-mode) .cctv-live-video{z-index:3!important;}
 </style>
 </head>
 <body>
@@ -206,10 +210,10 @@
     <div class="feed-bottom"><span id="feedLocation">LANTAI 1 · AREA A</span><span id="feedTime">--:--:--</span></div>
     
    </div>
-   <div class="feed-controls"><button class="secondary" id="visualMode">Mode: Kantor AI · Ganti ke video</button></div>
+   <div class="feed-controls"><button class="secondary" id="visualMode">↻ Putar ulang video</button></div>
    <div class="feed-controls"><button class="secondary" id="feedPrev">← Sebelumnya</button><strong id="feedName">CAM-01 · Ruang Kerja Utama</strong><button class="secondary" id="feedNext">Berikutnya →</button></div>
    <div class="feed-actions"><button class="secondary" id="recordIncident">＋ Catat kejadian</button><button class="secondary" id="fullscreenFeed">⛶ Layar penuh</button></div>
-   <p class="notice">Label “AI VISUAL SIMULATION” selalu ditampilkan agar simulasi tidak disalahartikan sebagai pengawasan nyata. Mode kantor AI menggunakan ilustrasi referensi dengan efek visual; mode video menggunakan klip stok Coverr. Keduanya simulasi.</p>
+   <p class="notice">Feed menampilkan klip video kantor dari koleksi Supabase. Ini simulasi visual menggunakan video stok, bukan kamera fisik atau pemantauan langsung.</p>
  <p class="notice" style="text-align:right">Video by <a href="https://coverr.co/?utm_source=lb_intelligence&utm_medium=referral&utm_campaign=api" target="_blank" rel="noopener noreferrer">Coverr</a></p>
   </div>
   <div class="panel"><div class="section-head" style="margin:0 0 12px"><div><h3>Daftar kamera virtual</h3><p>Empat area kantor</p></div><span class="tiny-label">4 VIEW</span></div><div id="virtualCameraList" class="virtual-camera-list"></div></div>
@@ -470,7 +474,8 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   {code:'CAM-03',name:'Ruang Strategi',loc:'LANTAI 2 · AREA C',scene:'scene-c',icon:'▣'},
   {code:'CAM-04',name:'Area Operasional',loc:'LANTAI 1 · AREA D',scene:'scene-d',icon:'◫'}
  ];
- let visualMode=false; // VIDEO-ONLY: foto ilustrasi tidak digunakan sebagai feed
+ let visualMode=false; // Feed CCTV virtual hanya memakai video stok bergerak.
+ const failedClipIds=new Set();
  let camIndex=0, started=Date.now(), clipRows=[], currentClip=null, clipWaitTimer=null;
  const REPLAY_GUARD_MS=0, historyKey='lb_cctv_clip_history_v1';
  let clipHistory=read(historyKey,{});
@@ -480,7 +485,7 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
  function setVideoMessage(message){if(loadingEl){loadingEl.textContent=message;loadingEl.classList.remove('hidden')}}
  function hideVideoMessage(){loadingEl?.classList.add('hidden')}
  function getHistory(code){return clipHistory[code]||{}}
- function eligibleClips(code){const now=Date.now(),used=getHistory(code);return clipRows.filter(x=>x.camera_code===code && x.is_active!==false && (!used[x.id] || now-used[x.id]>=REPLAY_GUARD_MS))}
+ function eligibleClips(code){const now=Date.now(),used=getHistory(code);return clipRows.filter(x=>x.camera_code===code && x.is_active!==false && !failedClipIds.has(x.id) && (!used[x.id] || now-used[x.id]>=REPLAY_GUARD_MS))}
  function pickRandom(list){if(!list.length)return null;return list[Math.floor(Math.random()*list.length)]}
  function markPlayed(code,id){clipHistory[code]=clipHistory[code]||{};clipHistory[code][id]=Date.now();write(historyKey,clipHistory)}
  function scheduleNextAvailable(code){clearTimeout(clipWaitTimer);const used=getHistory(code),now=Date.now();const times=clipRows.filter(x=>x.camera_code===code&&x.is_active!==false&&used[x.id]).map(x=>used[x.id]+REPLAY_GUARD_MS).filter(t=>t>now);if(!times.length)return;const delay=Math.max(1000,Math.min(...times)-now+500);clipWaitTimer=setTimeout(()=>{if(cams[camIndex].code===code)playRandomClip(code)},delay)}
@@ -490,7 +495,8 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   setVideoMessage('MEMUAT DAFTAR KLIP CCTV...');
   const {data,error}=await client.from('virtual_cctv_clips').select('id,camera_code,title,storage_path,is_active,sort_order').eq('is_active',true).order('sort_order',{ascending:true});
   if(error){showVideoMessage('TABEL VIDEO BELUM SIAP. JALANKAN SQL v0.6 TERLEBIH DAHULU.');console.error('CCTV pool:',error);return}
-  clipRows=(data||[]).map(row=>({...row,video_url:client.storage.from('virtual-cctv-clips').getPublicUrl(row.storage_path).data.publicUrl}));
+  clipRows=(data||[]).filter(row=>row.storage_path).map(row=>({...row,video_url:client.storage.from('virtual-cctv-clips').getPublicUrl(row.storage_path).data.publicUrl}));
+  failedClipIds.clear();
   renderCam();
  }
  async function playRandomClip(code){
@@ -499,16 +505,22 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
   const available=eligibleClips(code);
   if(!available.length){
    const total=clipRows.filter(x=>x.camera_code===code&&x.is_active!==false).length;
-   showVideoMessage(total?'KOLEKSI KLIP SEDANG DIULANG OTOMATIS.':'BELUM ADA VIDEO UNTUK KAMERA INI. UNGGAH KLIP MP4 KE STORAGE DAN DAFTARKAN DI TABEL.');
+   const failed=clipRows.filter(x=>x.camera_code===code&&x.is_active!==false&&failedClipIds.has(x.id)).length;
+   showVideoMessage(total&&failed===total?'SEMUA KLIP KAMERA INI GAGAL DIPUTAR. PERIKSA FORMAT MP4 DAN AKSES STORAGE.':total?'MENUNGGU KLIP BERIKUTNYA...':'BELUM ADA VIDEO UNTUK KAMERA INI. IMPOR VIDEO KANTOR TERLEBIH DAHULU.');
    scheduleNextAvailable(code);return;
   }
   const next=pickRandom(available);currentClip=next;
   setVideoMessage('MENYIAPKAN '+code+' · '+(next.title||'VIDEO KANTOR'));
   videoEl.onended=()=>{if(cams[camIndex].code===code)playRandomClip(code)};
-  videoEl.onerror=()=>{setVideoMessage('VIDEO GAGAL DIMUAT. PERIKSA FILE MP4 DAN STORAGE.');};
+  videoEl.onerror=()=>{
+   failedClipIds.add(next.id);
+   setVideoMessage('KLIP TIDAK DAPAT DIPUTAR. MENCOBA KLIP LAIN...');
+   if(cams[camIndex].code===code)setTimeout(()=>playRandomClip(code),700);
+  };
+  videoEl.oncanplay=()=>{if(cams[camIndex].code===code)hideVideoMessage()};
   videoEl.src=next.video_url;videoEl.load();
-  try{await videoEl.play();markPlayed(code,next.id);hideVideoMessage();}
-  catch(e){setVideoMessage('VIDEO SIAP, TEKAN MUAT ULANG HALAMAN JIKA AUTOPLAY DIBLOKIR.');console.warn('Autoplay CCTV:',e)}
+  try{await videoEl.play();if(cams[camIndex].code!==code)return;markPlayed(code,next.id);hideVideoMessage();}
+  catch(e){if(cams[camIndex].code===code)setVideoMessage('AUTOPLAY DIBLOKIR BROWSER. TEKAN PUTAR ULANG VIDEO.');console.warn('Autoplay CCTV:',e)}
  }
  async function importCoverrVideos(){
   const btn=$('#importCoverrBtn'),status=$('#coverrImportStatus'),client=window.lbSupabaseClient;
@@ -553,15 +565,15 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
  function renderCam(){
   const c=cams[camIndex],feed=$('#virtualFeed');if(!feed)return;
   feed.className='virtual-feed '+c.scene+(visualMode?' visual-mode':'');
-  if(visualMode){videoEl.pause();clearTimeout(clipWaitTimer);$('#officeVisual').style.objectPosition=['center','35% center','65% center','center'][camIndex];}
-  $('#visualMode').textContent='Mode: Video bergerak · aktif';
+  if(visualMode){visualMode=false;}
+  $('#visualMode').textContent='↻ Putar ulang video';
   $('#feedRoom').textContent=c.name.toUpperCase();$('#feedCode').textContent=c.code;
   $('#feedLocation').textContent=c.loc;$('#feedName').textContent=c.code+' · '+c.name;
   $('#virtualCameraList').innerHTML=cams.map((x,i)=>`<button class="virtual-cam ${i===camIndex?'active':''}" data-cam="${i}"><span class="cam-thumb">${x.icon}</span><span style="flex:1"><strong>${x.code} · ${x.name}</strong><small>${x.loc}</small></span><span class="status ok">VIDEO POOL</span></button>`).join('');
   $$('#virtualCameraList [data-cam]').forEach(b=>b.addEventListener('click',()=>{camIndex=+b.dataset.cam;renderCam()}));
-  if(!visualMode && clipRows.length)playRandomClip(c.code);
+  playRandomClip(c.code);
  }
- $('#visualMode')?.addEventListener('click',()=>{visualMode=false;renderCam();playRandomClip(cams[camIndex].code)});
+ $('#visualMode')?.addEventListener('click',()=>{visualMode=false;failedClipIds.clear();renderCam();playRandomClip(cams[camIndex].code)});
  function renderIncidents(){
   const el=$('#incidentLog');if(!el)return;
   $('#incidentCount').textContent=incidents.length;
@@ -633,5 +645,5 @@ const now=new Date();$('#today').textContent=new Intl.DateTimeFormat('id-ID',{we
  document.querySelectorAll('[data-goto="tasks"],[data-goto="finance"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderTasks();renderFinance()},0)));
 })();
 </script>
-<div style="display:none" data-build="LB-INTELLIGENCE-v0.8.1-VIDEO-ONLYFICE-VISUAL"></div>
+<div style="display:none" data-build="LB-INTELLIGENCE-v0.8.2-CCTV-PLAYBACK-FIX"></div>
 </body></html>
